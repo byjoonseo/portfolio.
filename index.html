@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="하이드로겔 제형 설계와 생물학적 효능평가 경험을 갖춘 생명공학 연구자 박준서의 포트폴리오">
+  <title>박준서 포트폴리오</title>
+  <style>
+    :root {
+      --primary: #111111;
+      --primary-dark: #000000;
+      --ink: #111111;
+      --muted: #6b7280;
+      --line: #cfcfcf;
+      --soft: #f1f1ef;
+      --white: #ffffff;
+      --accent: #64748b;
+      --accent-soft: rgba(100, 116, 139, .16);
+      --radius: 2px;
+      --shadow: none;
+      --nav-height: 72px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 24px); }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #e9e9e7;
+      font-family: Pretendard, SUIT, Inter, "Noto Sans KR", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.modal-open { overflow: hidden; }
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: 999; pointer-events: none;
+      background: #111; animation: page-curtain 1.05s cubic-bezier(.76, 0, .24, 1) forwards;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid rgba(37, 99, 235, .35); outline-offset: 3px; }
+    .container { width: min(1180px, calc(100% - 56px)); margin: 0 auto; }
+    .skip-link {
+      position: fixed; left: 16px; top: -80px; z-index: 200;
+      padding: 10px 16px; color: var(--white); background: var(--ink); border-radius: 8px;
+    }
+    .skip-link:focus { top: 12px; }
+    .scroll-progress {
+      position: fixed; inset: 0 auto auto 0; z-index: 220; width: 100%; height: 3px;
+      pointer-events: none; transform: scaleX(0); transform-origin: left center;
+      background: #64748b; box-shadow: 0 1px 8px rgba(100,116,139,.22);
+    }
+
+    /* 고정 내비게이션 */
+    .site-header {
+      position: fixed; inset: 0 0 auto; z-index: 100; isolation: isolate; height: var(--nav-height);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .68) 0%, rgba(232, 232, 230, .50) 100%);
+      border-top: 1px solid rgba(255, 255, 255, .96);
+      border-bottom: 1px solid rgba(17, 17, 17, .10);
+      box-shadow:
+        0 9px 26px rgba(17, 17, 17, .075),
+        inset 0 1px rgba(255, 255, 255, .94),
+        inset 0 -2px rgba(255, 255, 255, .38);
+      backdrop-filter: blur(22px) saturate(128%);
+      -webkit-backdrop-filter: blur(22px) saturate(128%);
+      animation: nav-arrive .72s .42s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    .site-header::after {
+      content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 22% -50%, rgba(255, 255, 255, .82), transparent 52%),
+        linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, .16) 48%, transparent 100%);
+    }
+    .nav-wrap { position: relative; z-index: 1; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+    .brand > span:last-child { position: relative; top: 2px; }
+    .brand-mark {
+      width: 28px; height: 28px; display: grid; place-items: center; overflow: visible;
+      background: transparent; border-radius: 0;
+    }
+    .brand-mark img { width: 140%; height: 140%; max-width: none; object-fit: contain; }
+    .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a {
+      display: block; padding: 8px 10px; color: var(--muted); border-radius: 0;
+      font-size: 14px; font-weight: 650; transition: color .2s, background .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); background: transparent; box-shadow: inset 0 -1px var(--ink); }
+    .nav-links .resume-nav { color: var(--white); background: var(--primary); margin-left: 5px; }
+    .nav-links .resume-nav:hover { color: var(--white); background: var(--primary-dark); }
+    .menu-toggle {
+      display: none; width: 42px; height: 42px; padding: 0; border: 1px solid rgba(17, 17, 17, .16);
+      color: var(--ink); background: linear-gradient(145deg, rgba(255, 255, 255, .74), rgba(235, 235, 233, .48));
+      border-radius: 14px; cursor: pointer;
+      box-shadow: 0 5px 14px rgba(17, 17, 17, .07), inset 0 1px rgba(255, 255, 255, .92);
+    }
+    .menu-toggle span { display: block; width: 19px; height: 2px; margin: 4px auto; background: currentColor; transition: transform .2s, opacity .2s; }
+
+    /* 공통 섹션 */
+    main, footer { width: min(1360px, 100%); margin-inline: auto; background: var(--white); }
+    main { overflow: hidden; box-shadow: 0 0 34px rgba(17, 17, 17, .05); }
+    section { padding: 92px 0; scroll-margin-top: calc(var(--nav-height) + 10px); }
+    .section-soft { background: var(--soft); }
+    .section-head { display: flex; justify-content: center; align-items: end; gap: 30px; margin-bottom: 48px; text-align: center; }
+    .section-head > div { margin-inline: auto; }
+    .section-head .eyebrow, .section-head .section-title-row { justify-content: center; }
+    .section-head h2::after {
+      content: ""; display: block; width: 46px; height: 2px; margin: 14px auto 0; background: var(--ink);
+    }
+    .section-title-row { display: flex; align-items: center; gap: 13px; }
+    .section-icon { font-size: 28px; line-height: 1; filter: grayscale(.12); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 10px;
+      color: var(--ink); font-size: 12px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--ink); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: Inter, Pretendard, SUIT, "Noto Sans KR", sans-serif; font-weight: 800; }
+    h1 { margin-bottom: 18px; font-size: clamp(43px, 7vw, 74px); line-height: 1.05; letter-spacing: -.055em; }
+    h2 { margin-bottom: 0; font-size: clamp(31px, 4vw, 44px); line-height: 1.15; letter-spacing: -.04em; }
+    h3 { line-height: 1.32; letter-spacing: -.022em; }
+    .section-intro { max-width: 560px; margin: 0; color: var(--muted); }
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s cubic-bezier(.22,1,.36,1); }
+    .reveal.visible { opacity: 1; transform: none; }
+    .section-head.reveal { clip-path: none; }
+    .section-head.reveal.visible { clip-path: none; }
+
+    /* 프로필 */
+    .profile { min-height: 720px; padding-top: calc(var(--nav-height) + 90px); display: flex; align-items: center; position: relative; background: var(--white); }
+    .profile::before {
+      content: ""; display: block; position: absolute; inset: calc(var(--nav-height) + 42px) 4% 40px;
+      border: 1px solid #d7d7d4; background: #f5f5f3;
+    }
+    .profile-grid { position: relative; }
+    .profile-hero {
+      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr);
+      align-items: center; gap: clamp(36px, 7vw, 96px); max-width: 1040px; margin: 0 auto;
+    }
+    .profile-content { text-align: left; }
+    .profile-content > * { opacity: 0; animation: hero-copy-rise .72s cubic-bezier(.22, 1, .36, 1) forwards; }
+    .profile-content > *:nth-child(1) { animation-delay: .56s; }
+    .profile-content > *:nth-child(2) { animation-delay: .64s; }
+    .profile-content > *:nth-child(3) { animation-delay: .72s; }
+    .profile-content > *:nth-child(4) { animation-delay: .80s; }
+    .profile-content > *:nth-child(5) { animation-delay: .88s; }
+    .profile .eyebrow { justify-content: flex-start; }
+    .profile-visual {
+      position: relative; min-height: 350px; display: grid; place-items: center; overflow: hidden;
+      border: 1px solid rgba(17, 17, 17, .14); border-radius: 2px;
+      background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(225,228,232,.68));
+      box-shadow: inset 0 1px rgba(255,255,255,.95), 0 24px 50px rgba(17,17,17,.07);
+      animation: visual-enter 1s .58s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    .profile-visual::before, .profile-visual::after {
+      content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+    }
+    .profile-visual::before {
+      width: 330px; aspect-ratio: 1; right: -105px; bottom: -124px;
+      border: 72px solid rgba(100,116,139,.13); animation: shape-drift 8s ease-in-out infinite alternate;
+    }
+    .profile-visual::after {
+      width: 190px; aspect-ratio: 1; left: -100px; top: -92px;
+      background: #111; opacity: .93; animation: shape-drift 10s 1s ease-in-out infinite alternate-reverse;
+    }
+    .profile-visual .profile-photo-wrap { position: relative; z-index: 3; margin: 0; }
+    .visual-axis { position: absolute; z-index: 1; background: rgba(17,17,17,.16); pointer-events: none; }
+    .visual-axis-x { width: 100%; height: 1px; left: 0; top: 50%; transform: scaleX(0); transform-origin: left; animation: axis-draw 1.2s 1s cubic-bezier(.22,1,.36,1) forwards; }
+    .visual-axis-y { width: 1px; height: 100%; left: 50%; top: 0; transform: scaleY(0); transform-origin: top; animation: axis-draw-y 1.2s 1.15s cubic-bezier(.22,1,.36,1) forwards; }
+    .visual-label {
+      position: absolute; z-index: 4; display: inline-flex; align-items: center; min-height: 28px;
+      padding: 5px 10px; border: 1px solid rgba(17,17,17,.22); background: rgba(255,255,255,.82);
+      box-shadow: 0 8px 20px rgba(17,17,17,.06); backdrop-filter: blur(8px);
+      font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .visual-label-one { top: 18%; right: 8%; animation: label-float 5.8s ease-in-out infinite; }
+    .visual-label-two { left: 7%; bottom: 17%; animation: label-float 6.6s .8s ease-in-out infinite reverse; }
+    .visual-number {
+      position: absolute; z-index: 2; right: 16px; bottom: 12px; color: rgba(17,17,17,.38);
+      font-family: Inter, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .18em; writing-mode: vertical-rl;
+    }
+    .visual-caption {
+      position: absolute; z-index: 2; left: 16px; top: 16px; color: rgba(17,17,17,.52);
+      font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .english-name { display: block; margin-top: 10px; color: var(--muted); font-size: clamp(18px, 2.5vw, 26px); font-weight: 500; letter-spacing: .01em; }
+    .role { margin-bottom: 22px; color: #4b5563; font-size: clamp(18px, 2.2vw, 21px); font-weight: 720; letter-spacing: -.018em; }
+    .profile-copy { max-width: 680px; margin: 0 0 28px; }
+    .profile-focus { margin-bottom: 15px; color: var(--ink); font-size: clamp(20px, 2.35vw, 24px); font-weight: 760; letter-spacing: -.018em; }
+    .profile-scope { margin: 0; color: #606977; font-size: clamp(15px, 1.7vw, 17px); font-weight: 580; line-height: 1.85; }
+    .profile-scope span { white-space: nowrap; }
+    .actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .profile .actions { justify-content: center; }
+    .profile .actions { gap: 9px; }
+    .profile .actions .button { min-height: 42px; padding: 8px 14px; font-size: 14px; }
+    .button {
+      display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border: 1px solid var(--ink); color: var(--ink); background: var(--white);
+      border-radius: 0; font-weight: 750; cursor: pointer; transition: transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease, color .25s ease;
+    }
+    .button:hover {
+      transform: translateY(-3px); border-color: var(--accent);
+      box-shadow: 0 8px 22px var(--accent-soft), 0 0 0 1px rgba(100, 116, 139, .07);
+    }
+    .button-primary { color: var(--white); border-color: var(--primary); background: var(--primary); }
+    .button-primary:hover { border-color: var(--primary-dark); background: var(--primary-dark); }
+    .button svg { width: 17px; height: 17px; }
+    .profile-photo-wrap { display: flex; justify-content: center; margin-bottom: 24px; }
+    .profile-photo {
+      display: block; width: 124px; height: 124px; object-fit: cover; object-position: center 20%;
+      border: 1px solid var(--ink); border-radius: 50%; background: var(--soft);
+      animation: hero-float 5.5s ease-in-out infinite;
+    }
+
+    /* 소개 및 키워드 */
+    .about-grid { display: grid; grid-template-columns: .55fr 1.45fr; gap: 80px; align-items: start; }
+    .about-copy { max-width: 760px; color: var(--muted); font-size: 17px; }
+    .about-name { margin-bottom: 22px; color: var(--ink); font-size: clamp(27px, 4vw, 38px); font-weight: 750; letter-spacing: -.03em; }
+    .about-name span { display: block; margin-top: 3px; color: var(--muted); font-size: 15px; font-weight: 500; letter-spacing: .02em; }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .profile-keywords {
+      display: grid; grid-template-columns: repeat(3, max-content);
+      max-width: 680px; justify-content: start; margin: 0 0 32px;
+    }
+    .tag { display: inline-flex; align-items: center; justify-content: center; text-align: center; padding: 7px 12px; border: 1px solid var(--ink); color: var(--ink); background: transparent; border-radius: 999px; font-size: 13px; font-weight: 700; }
+    .profile-keywords { gap: 7px; }
+    .profile-keywords .tag { padding: 5px 10px; font-size: 12px; font-weight: 680; }
+
+    /* 기술 */
+    .skill-grid { display: grid; grid-template-columns: repeat(12, 1fr); align-items: stretch; gap: 14px; }
+    .skill-card, .project-card, .edu-card, .academic-card {
+      border: 1px solid #d7d7d4; border-top-color: var(--ink);
+      background: rgba(255, 255, 255, .76); border-radius: 6px;
+      box-shadow: none; transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+    }
+    .skill-card:hover, .project-card:hover, .edu-card:hover, .academic-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(17, 17, 17, .055);
+    }
+    .skill-card { min-height: 205px; padding: 20px; background: #f8f8f7; }
+    .skill-card:nth-child(1) { grid-column: span 7; min-height: 260px; }
+    .skill-card:nth-child(2) { grid-column: span 5; min-height: 260px; }
+    .skill-card:nth-child(3) { grid-column: span 5; min-height: 220px; }
+    .skill-card:nth-child(4) { grid-column: span 7; min-height: 220px; }
+    .skill-card:nth-child(2) { transition-delay: .06s; }
+    .skill-card:nth-child(3) { transition-delay: .12s; }
+    .skill-card:nth-child(4) { transition-delay: .18s; }
+    .skill-index { color: var(--primary); font-size: 12px; font-weight: 850; letter-spacing: .12em; }
+    .skill-icon { display: block; width: 34px; height: 34px; margin-top: 18px; font-size: 29px; line-height: 34px; }
+    .skill-icon svg { display: block; width: 34px; height: 34px; }
+    .skill-card h3 { margin: 13px 0 12px; font-size: 18px; }
+    .plain-list { margin: 0; padding: 0; list-style: none; color: var(--muted); }
+    .plain-list li { position: relative; padding-left: 14px; margin-top: 5px; font-size: 14px; }
+    .plain-list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 4px; height: 4px; background: var(--primary); border-radius: 50%; }
+
+    /* 프로젝트 */
+    .project-grid { display: grid; grid-template-columns: 1fr; gap: 16px; max-width: 1040px; margin: 0 auto; }
+    .project-card {
+      display: grid; grid-template-columns: 135px minmax(0, 1fr) 160px;
+      grid-template-rows: auto 1fr; align-items: center; gap: 12px 28px; padding: 28px;
+    }
+    .project-card:nth-child(even) { margin-left: 5%; }
+    .project-card:nth-child(2) { transition-delay: .08s; }
+    .project-card:nth-child(3) { transition-delay: .16s; }
+    .project-number {
+      grid-column: 1; grid-row: 1 / span 2; display: flex; flex-direction: column;
+      justify-content: space-between; align-items: flex-start; align-self: stretch;
+      margin: 0; color: var(--primary); font-size: 29px; font-weight: 850; line-height: 1.05; letter-spacing: -.04em;
+    }
+    .project-type { color: var(--muted); font-size: 12px; letter-spacing: 0; }
+    .project-card h3 { grid-column: 2; margin: 0; font-size: clamp(20px, 2.5vw, 27px); }
+    .project-desc { color: var(--muted); font-size: 14px; }
+    .achievement-list { grid-column: 2; padding: 14px 0 0 19px; margin: 0; border-top: 1px solid var(--line); color: var(--ink); font-size: 13px; }
+    .achievement-list li + li { margin-top: 7px; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+    .project-tags .tag { padding: 4px 8px; border-color: #aaa; color: var(--muted); background: transparent; font-size: 11px; }
+    .project-card .button { grid-column: 3; grid-row: 1 / span 2; width: 100%; }
+    .project-detail::after { content: "→"; margin-left: 7px; transition: transform .25s ease; }
+    .project-detail:hover::after { transform: translateX(4px); }
+
+    /* 교육과 학력 */
+    .timeline { position: relative; max-width: 920px; margin-left: auto; }
+    .timeline::before { content: ""; position: absolute; top: 12px; bottom: 12px; left: 7px; width: 1px; background: var(--line); }
+    .edu-card { position: relative; margin-left: 40px; padding: 22px 24px; }
+    .edu-card + .edu-card { margin-top: 17px; }
+    .edu-card::before { content: ""; position: absolute; left: -40px; top: 33px; width: 13px; height: 13px; border: 3px solid var(--white); background: var(--primary); border-radius: 50%; box-shadow: 0 0 0 1px #bfdbfe; }
+    .edu-top { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: start; }
+    .edu-card h3 { margin-bottom: 3px; font-size: 19px; }
+    .institution { margin: 0; color: var(--muted); font-size: 14px; }
+    .edu-meta { text-align: right; color: var(--muted); font-size: 13px; }
+    .edu-hours { color: var(--primary); font-weight: 800; }
+    .edu-card .plain-list { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 24px; padding-top: 16px; margin-top: 18px; border-top: 1px solid var(--line); }
+    .academic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 780px; margin: 0 auto; }
+    .academic-card { padding: 18px 20px; }
+    .academic-period { display: block; margin-bottom: 17px; color: var(--primary); font-size: 13px; font-weight: 800; }
+    .academic-card h3 { margin-bottom: 5px; font-size: 24px; }
+    .academic-card p { margin: 0; color: var(--muted); }
+
+    /* 학내외활동: Education과 동일한 정보 구조 */
+    .activity-card .institution { max-width: 650px; margin-top: 7px; line-height: 1.65; }
+    #awards .edu-card .plain-list { grid-template-columns: 1fr; }
+    #awards {
+      position: relative; overflow: hidden; color: #f8fafc; background: #171717;
+    }
+    #awards::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(115deg, transparent 0 48%, rgba(255,255,255,.035) 48% 52%, transparent 52% 100%);
+      transform: translateX(-35%); transition: transform 1.2s cubic-bezier(.22, 1, .36, 1);
+    }
+    #awards:has(.section-head.visible)::before { transform: translateX(35%); }
+    #awards .section-head h2, #awards .eyebrow { color: #f8fafc; }
+    #awards .eyebrow::before, #awards .section-head h2::after { background: #f8fafc; }
+    #awards .timeline {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+      max-width: 1040px; margin: 0 auto;
+    }
+    #awards .timeline::before, #awards .edu-card::before { display: none; }
+    #awards .edu-card {
+      min-height: 250px; margin: 0; padding: 28px;
+      border-color: rgba(255,255,255,.24); border-top-color: #fff;
+      background: rgba(255,255,255,.055);
+    }
+    #awards .edu-card h3 { color: #fff; font-size: 22px; }
+    #awards .institution, #awards .edu-meta { color: #aeb5bf; }
+    #awards .plain-list { color: #e5e7eb; border-top-color: rgba(255,255,255,.18); }
+    .content-group + .content-group { margin-top: 54px; }
+    .content-group-title {
+      display: flex; align-items: center; gap: 12px; margin: 0 0 18px;
+      font-size: 20px; letter-spacing: -.02em;
+    }
+    .content-group-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .swipe-hint { margin: -10px 0 14px; color: var(--muted); font-size: 12px; text-align: right; }
+    .swipe-row {
+      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(330px, 46%); gap: 14px;
+      max-width: none; margin: 0; padding: 4px 2px 18px; overflow-x: auto;
+      scroll-snap-type: x mandatory; overscroll-behavior-inline: contain;
+      scrollbar-width: thin; scrollbar-color: #aeb4bd transparent;
+    }
+    .swipe-row::before { display: none; }
+    .swipe-row .edu-card {
+      min-height: 100%; margin: 0; scroll-snap-align: start;
+    }
+    .swipe-row .edu-card::before { display: none; }
+    .compact-info { padding-top: 72px; padding-bottom: 72px; }
+    .compact-info .content-group + .content-group { margin-top: 34px; }
+    #language .academic-grid {
+      display: block; max-width: 900px; margin: 0 auto;
+    }
+    #language .academic-card {
+      display: grid; grid-template-columns: 190px minmax(0, 1fr) auto;
+      align-items: center; gap: 24px; padding: 20px 4px;
+      border: 0; border-top: 1px solid var(--line); border-radius: 0;
+      background: transparent; box-shadow: none;
+    }
+    #language .academic-card:last-child { border-bottom: 1px solid var(--line); }
+    #language .academic-card:hover { transform: translateX(4px); box-shadow: none; }
+    #language .academic-period { margin: 0; color: var(--muted); font-size: 13px; }
+    #language .academic-card h3 { margin: 0; font-size: 21px; }
+    #language .academic-card p { color: var(--ink); font-weight: 700; text-align: right; }
+    #language .language-group .academic-card { grid-template-columns: 190px 1fr auto; }
+
+    /* 연락처 */
+    .contact-panel {
+      display: grid; grid-template-columns: 1.15fr .85fr; gap: 80px; align-items: end;
+      padding: 54px; color: var(--white); background: var(--ink); border-radius: 0;
+    }
+    .contact-panel .eyebrow { color: #93c5fd; }
+    .contact-panel .eyebrow::before { background: #60a5fa; }
+    .contact-panel h2 { margin-bottom: 20px; }
+    .contact-copy { max-width: 590px; margin: 0; color: #cbd5e1; font-size: 17px; }
+    .contact-details { display: grid; gap: 12px; margin: 30px 0; }
+    .contact-item { display: grid; grid-template-columns: 75px 1fr; gap: 12px; color: #e2e8f0; font-size: 14px; }
+    .contact-item span { color: #94a3b8; }
+    .contact-panel .button:not(.button-primary) { color: var(--white); border-color: #475569; background: transparent; }
+    .contact-name { text-align: right; }
+    .contact-name strong { display: block; font-size: clamp(36px, 5vw, 58px); line-height: 1.1; letter-spacing: -.04em; }
+    .contact-name span { color: #94a3b8; }
+    footer { padding: 30px 0; color: var(--muted); font-size: 13px; }
+    .footer-wrap { display: flex; justify-content: space-between; gap: 20px; }
+
+    /* 프로젝트 상세 모달 */
+    .modal {
+      position: fixed; inset: 0; z-index: 300; display: none; padding: 24px;
+      align-items: center; justify-content: center; background: rgba(15, 23, 42, .68);
+    }
+    .modal.open { display: flex; }
+    .modal-dialog {
+      width: min(830px, 100%); max-height: min(850px, calc(100vh - 48px)); overflow-y: auto;
+      background: var(--white); border-radius: 22px; box-shadow: 0 25px 70px rgba(15, 23, 42, .3);
+    }
+    .modal-head {
+      position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; gap: 24px;
+      padding: 26px 30px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.96); backdrop-filter: blur(12px);
+    }
+    .modal-kicker { margin-bottom: 5px; color: var(--primary); font-size: 12px; font-weight: 850; letter-spacing: .12em; }
+    .modal-head h2 { font-size: clamp(23px, 4vw, 31px); }
+    .modal-close {
+      flex: 0 0 42px; width: 42px; height: 42px; border: 1px solid var(--line);
+      color: var(--ink); background: var(--white); border-radius: 50%; cursor: pointer; font-size: 23px; line-height: 1;
+    }
+    .modal-body { padding: 30px; }
+    .modal-meta { display: inline-flex; padding: 6px 10px; margin-bottom: 24px; color: var(--primary); background: #eff6ff; border-radius: 8px; font-size: 13px; font-weight: 750; }
+    .modal-scheme { overflow: hidden; margin: 0 0 18px; }
+    .modal-scheme img { display: block; width: 100%; height: auto; object-fit: contain; transition: transform .55s ease, filter .55s ease; }
+    .modal-scheme--first img { margin-top: -5%; }
+    .modal-scheme:hover img { transform: scale(1.025); filter: contrast(1.025) saturate(1.04); }
+    .modal-scheme figcaption { margin-top: 9px; color: var(--muted); font-size: 12px; text-align: center; }
+    .modal-section-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .modal-section {
+      margin: 0; padding: 22px; border: 1px solid var(--line);
+      background: #f8f8f7; border-radius: 10px;
+    }
+    .modal-section + .modal-section { margin-top: 0; }
+    .modal-section h3 { margin-bottom: 11px; font-size: 18px; }
+    .modal-section p, .modal-section ul { margin-bottom: 0; color: var(--muted); font-size: 16px; line-height: 1.85; }
+    .modal-section ul { padding-left: 19px; }
+    .modal-section li + li { margin-top: 7px; }
+    .paper-info { display: grid; grid-template-columns: 100px 1fr; gap: 5px 15px; }
+    .paper-info dt { color: var(--muted); }
+    .paper-info dd { margin: 0; font-weight: 700; }
+
+    @keyframes hero-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes page-curtain {
+      0% { transform: scaleY(1); transform-origin: top; }
+      52% { transform: scaleY(1); transform-origin: top; }
+      100% { transform: scaleY(0); transform-origin: top; }
+    }
+    @keyframes nav-arrive {
+      from { opacity: 0; transform: translateY(-100%); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes hero-copy-rise {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes visual-enter {
+      from { opacity: 0; transform: scale(.88) rotate(-3deg); }
+      to { opacity: 1; transform: scale(1) rotate(0); }
+    }
+    @keyframes visual-morph {
+      0% { border-radius: 48% 52% 44% 56% / 56% 42% 58% 44%; transform: translateY(0); }
+      100% { border-radius: 55% 45% 53% 47% / 44% 55% 45% 56%; transform: translateY(-5px); }
+    }
+    @keyframes orbit-line { to { transform: rotate(360deg); } }
+    @keyframes shape-drift {
+      from { transform: translate3d(0, 0, 0) rotate(0); }
+      to { transform: translate3d(-12px, -9px, 0) rotate(7deg); }
+    }
+    @keyframes label-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes axis-draw { to { transform: scaleX(1); } }
+    @keyframes axis-draw-y { to { transform: scaleY(1); } }
+
+    @media (max-width: 960px) {
+      .profile-hero { grid-template-columns: 1fr .62fr; gap: 34px; }
+      .profile-visual { min-height: 280px; }
+      .skill-grid { grid-template-columns: repeat(2, 1fr); }
+      .skill-card:nth-child(n) { grid-column: auto; min-height: 220px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card h3 { min-height: auto; }
+      .project-card { grid-template-columns: 105px minmax(0, 1fr) 140px; }
+      .project-card:nth-child(even) { margin-left: 0; }
+      .swipe-row { grid-auto-columns: minmax(310px, 72%); }
+      .contact-panel { gap: 40px; padding: 42px; }
+    }
+
+    .modal.info-mode .modal-panel { width: min(1080px, calc(100% - 32px)); }
+    .modal.info-mode .modal-body > .content-group { margin: 0; }
+    .modal.info-mode .content-group-title { margin-bottom: 22px; padding-bottom: 14px; }
+    .modal.info-mode .swipe-hint { display: none; }
+    .modal.info-mode .timeline { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .modal.info-mode .timeline::before,
+    .modal.info-mode .timeline-item::before { display: none; }
+    .modal.info-mode .timeline-item { margin: 0; }
+    .modal.info-mode .activity-card,
+    .modal.info-mode .edu-card { height: 100%; min-height: 230px; }
+
+    @media (max-width: 760px) {
+      :root { --nav-height: 64px; }
+      .container { width: min(100% - 32px, 1120px); }
+      .menu-toggle { display: block; }
+      .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+      .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+      .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+      .nav-links {
+        position: absolute; top: calc(100% + 1px); left: 0; right: 0; display: none;
+        grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+        padding: 14px 16px 18px;
+        align-items: stretch;
+        background: rgba(242, 242, 240, .96); border-bottom: 1px solid rgba(17, 17, 17, .10);
+        box-shadow: 0 15px 25px rgba(15, 23, 42, .10);
+        backdrop-filter: blur(16px) saturate(112%); -webkit-backdrop-filter: blur(16px) saturate(112%);
+      }
+      .nav-links.open { display: grid; }
+      .nav-links a {
+        position: relative; overflow: hidden; height: 100%; padding: 11px 12px;
+        border: 1px solid rgba(17, 17, 17, .07); border-radius: 12px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, .94), rgba(235, 235, 233, .88));
+        box-shadow:
+          inset 0 1px rgba(255, 255, 255, .96),
+          0 3px 9px rgba(17, 17, 17, .04);
+      }
+      .nav-links a::before {
+        content: none;
+      }
+      .nav-links .resume-nav {
+        margin: 2px 0 0; text-align: center;
+      }
+      .nav-links li:last-child { grid-column: 1 / -1; }
+      section { padding: 78px 0; }
+      .profile { min-height: auto; padding-top: calc(var(--nav-height) + 80px); padding-bottom: 78px; }
+      .profile-hero { grid-template-columns: 1fr; text-align: center; }
+      .profile-content { text-align: center; }
+      .profile .eyebrow { justify-content: center; }
+      .profile-copy { margin-inline: auto; }
+      .profile-keywords { justify-content: center; margin-inline: auto; }
+      .profile-visual { order: -1; width: min(310px, 78vw); min-height: 280px; margin: 0 auto; }
+      .visual-label { min-height: 24px; padding: 4px 7px; font-size: 8px; }
+      .visual-label-one { top: 14%; right: 5%; }
+      .visual-label-two { left: 5%; bottom: 13%; }
+      .visual-caption { left: 12px; top: 12px; font-size: 8px; }
+      .visual-number { right: 10px; bottom: 10px; font-size: 8px; }
+      .about-grid, .contact-panel { grid-template-columns: 1fr; }
+      .profile-photo { width: 116px; height: 116px; }
+      .about-grid { gap: 32px; }
+      .section-head { display: block; }
+      .section-intro { margin-top: 18px; }
+      .project-card { display: flex; }
+      .project-card h3 { min-height: auto; }
+      .achievement-list { border-top: 1px solid var(--line); padding-top: 18px; }
+      .edu-top { grid-template-columns: 1fr; gap: 10px; }
+      .edu-meta { text-align: left; }
+      .edu-card .plain-list { grid-template-columns: 1fr; }
+      .academic-grid { grid-template-columns: 1fr; }
+      #language .academic-card,
+      #language .language-group .academic-card {
+        grid-template-columns: 1fr auto; gap: 6px 18px; padding: 17px 2px;
+      }
+      #language .academic-period { grid-column: 1 / -1; }
+      #awards .timeline { grid-template-columns: 1fr; }
+      .swipe-row { grid-auto-columns: 86%; }
+      .contact-name { display: none; }
+      .contact-panel { gap: 0; }
+      .footer-wrap { flex-direction: column; }
+    }
+
+    @media (max-width: 480px) {
+      body { word-break: normal; overflow-wrap: anywhere; }
+      .container { width: min(100% - 24px, 1120px); }
+      h1 { font-size: 43px; }
+      .actions { flex-direction: column; }
+      .actions .button { width: 100%; }
+      .profile .actions { width: calc(100% - 36px); margin-inline: auto; }
+      .profile-photo { width: 104px; height: 104px; }
+      .profile-keywords { grid-template-columns: repeat(2, max-content); }
+      .skill-grid { grid-template-columns: 1fr; }
+      .skill-card { min-height: auto; }
+      .skill-card h3 { margin-top: 25px; }
+      .edu-card { margin-left: 30px; padding: 22px; }
+      .edu-card::before { left: -30px; }
+      .contact-panel { padding: 30px 22px; border-radius: 20px; }
+      .modal { padding: 10px; align-items: flex-end; }
+      .modal-dialog { max-height: calc(100vh - 20px); border-radius: 18px 18px 12px 12px; }
+      .modal-head, .modal-body { padding: 21px; }
+      .modal-section-grid { grid-template-columns: 1fr; }
+      .modal-section { padding: 19px; }
+      .paper-info { grid-template-columns: 1fr; }
+      .paper-info dd + dt { margin-top: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    /* X Advertising 레퍼런스 기반의 전체 장면 구성 */
+    body.x-inspired { background: #f3f3f1; }
+    .x-inspired main { counter-reset: scene; }
+    .x-inspired main > section { counter-increment: scene; position: relative; overflow: clip; }
+    .x-inspired main > section:not(.profile)::before {
+      content: "0" counter(scene); position: absolute; right: clamp(18px, 4vw, 60px); top: 34px;
+      color: rgba(17,17,17,.10); font-family: Inter, sans-serif; font-size: clamp(74px, 12vw, 168px);
+      font-weight: 800; letter-spacing: -.08em; line-height: .8; pointer-events: none;
+    }
+    .x-inspired .site-header { border-bottom-color: rgba(17,17,17,.13); }
+    .x-inspired .profile { min-height: 100svh; padding-block: calc(var(--nav-height) + 70px) 68px; }
+    .x-inspired .profile::before { inset: calc(var(--nav-height) + 26px) 2.2% 24px; }
+    .x-inspired .profile-hero { max-width: 1180px; grid-template-columns: minmax(0, 1fr) minmax(340px, .88fr); }
+    .x-inspired .profile h1 { font-size: clamp(64px, 10vw, 124px); line-height: .86; }
+    .x-inspired .profile-content { position: relative; z-index: 2; }
+    .x-inspired .profile-focus { max-width: 620px; font-size: clamp(23px, 3vw, 36px); line-height: 1.35; }
+    .x-inspired .profile-visual { min-height: clamp(370px, 52vw, 590px); background: rgba(239,240,241,.84); }
+    .x-inspired .profile-photo { width: 132px; height: 132px; box-shadow: 0 0 0 16px rgba(255,255,255,.5); }
+    .x-inspired .visual-label { border-radius: 999px; }
+    .x-inspired .visual-label-one { top: 23%; right: 5%; }
+    .x-inspired .visual-label-two { bottom: 20%; left: 5%; }
+    .x-inspired .profile-visual::before { width: 410px; right: -125px; bottom: -155px; }
+    .x-inspired .profile-visual::after { width: 260px; left: -142px; top: -122px; }
+
+    .x-inspired section:not(.profile) { padding-block: clamp(110px, 13vw, 180px); }
+    .x-inspired .section-head {
+      min-height: 190px; align-items: flex-end; margin-bottom: clamp(46px, 7vw, 92px);
+      padding-bottom: 24px; border-bottom: 1px solid rgba(17,17,17,.7);
+    }
+    .x-inspired .section-head h2 { font-size: clamp(50px, 8.5vw, 108px); line-height: .88; letter-spacing: -.065em; }
+    .x-inspired .section-icon { transform: translateY(-8px); }
+    .x-inspired .eyebrow { letter-spacing: .24em; }
+
+    .x-inspired #projects { background: #f7f7f5; }
+    .x-inspired #projects .container { width: min(94%, 1320px); }
+    .x-inspired .project-grid { gap: 0; }
+    .x-inspired .project-card {
+      min-height: min(72svh, 690px); grid-template-columns: minmax(90px,.22fr) minmax(0,1.55fr) minmax(180px,.48fr);
+      align-items: center; gap: clamp(26px,5vw,78px); padding: clamp(38px,6vw,82px) clamp(18px,4vw,58px);
+      border-top: 1px solid #111; border-right: 0; border-bottom: 0; border-left: 0; background: transparent;
+      transform-origin: center bottom;
+    }
+    .x-inspired .project-card:last-child { border-bottom: 1px solid #111; }
+    .x-inspired .project-card:nth-child(even) { margin-left: 0; background: #111; color: #fff; }
+    .x-inspired .project-card:nth-child(even) .project-meta,
+    .x-inspired .project-card:nth-child(even) .project-summary,
+    .x-inspired .project-card:nth-child(even) .achievement-list { color: #c9cdd3; }
+    .x-inspired .project-card:nth-child(even) .project-detail { color: #fff; border-color: rgba(255,255,255,.45); }
+    .x-inspired .project-number { font-size: clamp(38px, 7vw, 94px); line-height: 1; letter-spacing: -.07em; }
+    .x-inspired .project-card h3 { max-width: 780px; font-size: clamp(30px, 4.5vw, 58px); line-height: 1.02; }
+    .x-inspired .achievement-list { max-width: 700px; }
+    .x-inspired .project-detail { align-self: end; min-height: 54px; }
+
+    .x-inspired #skills { background: #e7e8e9; }
+    .x-inspired .skill-grid { grid-template-columns: repeat(12, 1fr); gap: 12px; }
+    .x-inspired .skill-card {
+      min-height: 360px; border: 1px solid rgba(17,17,17,.18); background: rgba(255,255,255,.48);
+      backdrop-filter: blur(10px); transition: transform .35s cubic-bezier(.22,1,.36,1), background .35s ease;
+    }
+    .x-inspired .skill-card:nth-child(1) { grid-column: 1 / 7; }
+    .x-inspired .skill-card:nth-child(2) { grid-column: 7 / 13; transform: translateY(54px); }
+    .x-inspired .skill-card:nth-child(3) { grid-column: 1 / 7; }
+    .x-inspired .skill-card:nth-child(4) { grid-column: 7 / 13; transform: translateY(54px); }
+    .x-inspired .skill-card:nth-child(2):hover,
+    .x-inspired .skill-card:nth-child(4):hover { transform: translateY(49px); }
+    .x-inspired .skill-card h3 { font-size: clamp(26px,3vw,43px); }
+
+    .x-inspired #awards { min-height: 100svh; }
+    .x-inspired #awards::before { color: rgba(255,255,255,.10); }
+    .x-inspired #awards .section-head { border-bottom-color: rgba(255,255,255,.58); }
+    .x-inspired #awards .award-card { min-height: 240px; border-color: rgba(255,255,255,.30); }
+
+    .x-inspired #activities .swipe-row { grid-auto-columns: minmax(390px, 44%); gap: 14px; padding-bottom: 24px; }
+    .x-inspired #activities .activity-card,
+    .x-inspired #activities .training-card { min-height: 390px; }
+    .x-inspired #activities .swipe-row::-webkit-scrollbar { height: 3px; }
+    .x-inspired #activities .swipe-row::-webkit-scrollbar-thumb { background: #111; }
+
+    .x-inspired #language { background: #dfe2e5; }
+    .x-inspired #language .academic-card,
+    .x-inspired #language .language-card { background: transparent; border-inline: 0; border-top: 1px solid #111; }
+
+    .scene-rail {
+      position: fixed; z-index: 50; left: 14px; top: 50%; display: flex; align-items: center; gap: 9px;
+      transform: translateY(-50%) rotate(-90deg); transform-origin: left center; pointer-events: none;
+      color: rgba(17,17,17,.48); font-size: 9px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase;
+    }
+    .scene-rail::before { content: ""; width: 42px; height: 1px; background: currentColor; }
+    .kinetic-word {
+      position: absolute; z-index: 0; left: -3vw; bottom: -4vw; color: rgba(17,17,17,.035);
+      font-family: Inter, sans-serif; font-size: clamp(90px, 19vw, 280px); font-weight: 900;
+      letter-spacing: -.09em; line-height: .7; white-space: nowrap; pointer-events: none;
+      animation: kinetic-shift 12s ease-in-out infinite alternate;
+    }
+    @keyframes kinetic-shift { to { transform: translateX(7vw); } }
+
+    @media (max-width: 960px) {
+      .scene-rail { display: none; }
+      .x-inspired .profile-hero { grid-template-columns: 1fr .72fr; }
+      .x-inspired .project-card { min-height: auto; grid-template-columns: 90px minmax(0,1fr); }
+      .x-inspired .project-detail { grid-column: 2; }
+    }
+    @media (max-width: 760px) {
+      .x-inspired .profile { min-height: auto; }
+      .x-inspired .profile-hero { grid-template-columns: 1fr; }
+      .x-inspired .profile h1 { font-size: clamp(58px,19vw,84px); }
+      .x-inspired .profile-visual { min-height: 330px; }
+      .x-inspired .section-head { min-height: 128px; }
+      .x-inspired .section-head h2 { font-size: clamp(46px,15vw,72px); }
+      .x-inspired .project-card { display: flex; min-height: 72svh; padding: 42px 22px; }
+      .x-inspired .project-card h3 { font-size: clamp(30px,9vw,44px); }
+      .x-inspired .project-number { font-size: 56px; }
+      .x-inspired .skill-grid { display: grid; grid-template-columns: 1fr; }
+      .x-inspired .skill-card:nth-child(n) { grid-column: 1; min-height: 280px; transform: none; }
+      .x-inspired .skill-card:nth-child(n):hover { transform: translateY(-3px); }
+      .x-inspired #activities .swipe-row { grid-auto-columns: minmax(278px, 84%); }
+      .x-inspired #activities .activity-card,
+      .x-inspired #activities .training-card { min-height: 350px; }
+    }
+    /* Simon Goetz 레퍼런스 기반: 큰 여백과 프로젝트 중심 전시 */
+    body.goetz-inspired { background: #fff; }
+    .goetz-inspired .scene-rail,
+    .goetz-inspired .kinetic-word { display: none; }
+    .goetz-inspired .site-header {
+      background: rgba(255,255,255,.86); border-bottom: 0; box-shadow: none;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    }
+    .goetz-inspired .nav-shell { width: min(100% - 48px, 1380px); }
+    .goetz-inspired .nav-links a { font-size: 12px; letter-spacing: .01em; }
+
+    .goetz-inspired .profile {
+      min-height: 100svh; padding: calc(var(--nav-height) + 96px) 0 88px; align-items: center; background: #fff;
+    }
+    .goetz-inspired .profile::before { display: none; }
+    .goetz-inspired .profile-grid { width: min(100% - 48px, 1380px); }
+    .goetz-inspired .profile-hero {
+      max-width: none; grid-template-columns: minmax(0,1fr) 250px; gap: clamp(70px,12vw,190px); align-items: center;
+    }
+    .goetz-inspired .profile h1 {
+      margin-bottom: 24px; font-size: clamp(58px,8.5vw,112px); line-height: .9; letter-spacing: -.065em;
+    }
+    .goetz-inspired .profile .eyebrow { margin-bottom: 30px; }
+    .goetz-inspired .profile-focus {
+      max-width: 720px; margin-bottom: 0; color: #555b66; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: clamp(17px,2vw,25px); font-weight: 500; line-height: 1.7; letter-spacing: -.025em;
+    }
+    .goetz-inspired .profile-keywords { margin-top: 38px; margin-bottom: 34px; }
+    .goetz-inspired .tag { border-color: #c9c9c6; background: transparent; font-size: 12px; }
+    .goetz-inspired .profile-visual {
+      min-height: 310px; overflow: visible; border: 0; background: transparent; box-shadow: none; animation: none;
+    }
+    .goetz-inspired .profile-visual::before,
+    .goetz-inspired .profile-visual::after,
+    .goetz-inspired .visual-axis,
+    .goetz-inspired .visual-label,
+    .goetz-inspired .visual-number,
+    .goetz-inspired .visual-caption { display: none; }
+    .goetz-inspired .profile-photo {
+      width: 148px; height: 148px; border-color: #d3d3d0; box-shadow: none; animation: hero-float 7s ease-in-out infinite;
+    }
+    .goetz-inspired .profile-visual .profile-photo-wrap::after {
+      content: "PARK JOONSEO / RESEARCHER"; display: block; position: absolute; left: 50%; top: calc(100% + 22px);
+      width: max-content; transform: translateX(-50%); color: #9a9a96; font-size: 9px; font-weight: 700; letter-spacing: .18em;
+    }
+    .goetz-inspired .actions .button { min-height: 42px; padding: 9px 15px; }
+
+    .goetz-inspired section:not(.profile):not(.app-panel):not(.app-panel-page) { padding-block: clamp(96px,12vw,170px); }
+    .goetz-inspired section > .container { width: min(100% - 48px, 1380px); }
+    .goetz-inspired .section-head {
+      display: flex; min-height: 0; align-items: flex-end; margin-bottom: 54px; padding: 0 0 20px 112px;
+      border-bottom: 0; position: relative;
+    }
+    .goetz-inspired .section-head::before {
+      content: "Section"; position: absolute; left: 0; bottom: 4px; color: #b1b1ad;
+      font-size: 10px; font-weight: 700; letter-spacing: .16em; writing-mode: vertical-rl; transform: rotate(180deg);
+    }
+    .goetz-inspired #projects .section-head::before { content: "Selected Papers"; }
+    .goetz-inspired #skills .section-head::before { content: "Research Skills"; }
+    .goetz-inspired #awards .section-head::before { content: "Awards"; color: #777; }
+    .goetz-inspired #activities .section-head::before { content: "Activities"; }
+    .goetz-inspired #language .section-head::before { content: "Information"; }
+    .goetz-inspired #contact .section-head::before { content: "Contact"; }
+    .goetz-inspired .section-head h2 { font-size: clamp(42px,6vw,76px); line-height: 1; letter-spacing: -.055em; }
+    .goetz-inspired .section-head .eyebrow { margin-bottom: 15px; }
+
+    .goetz-inspired #projects { background: #fff; }
+    .goetz-inspired #projects .container { width: min(100% - 32px, 1480px); }
+    .goetz-inspired #projects .section-head { margin-left: 16px; margin-right: 16px; }
+    .goetz-inspired .project-grid {
+      display: flex; gap: clamp(18px,2.4vw,34px); max-width: none; margin: 0;
+      overflow-x: auto; overflow-y: hidden; padding: 0 max(16px, calc((100vw - 1380px) / 2)) 28px;
+      scroll-snap-type: x proximity; scroll-padding-inline: max(16px, calc((100vw - 1380px) / 2));
+      scrollbar-width: none; overscroll-behavior-inline: contain;
+      cursor: grab; touch-action: pan-y;
+    }
+    .goetz-inspired .project-grid.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+    .goetz-inspired .project-grid::-webkit-scrollbar { display: none; width: 0; height: 0; }
+    .goetz-inspired .paper-scroll-cue {
+      display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin: -38px 16px 28px;
+      color: #878783; font-size: 10px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .goetz-inspired .paper-scroll-cue::before { content: ""; width: 54px; height: 1px; background: currentColor; }
+    .goetz-inspired .paper-scroll-cue::after { content: "→"; color: #111; font-size: 16px; animation: paper-cue 1.8s ease-in-out infinite; }
+    .goetz-inspired .project-card,
+    .goetz-inspired .project-card:nth-child(even) {
+      position: relative; display: grid; grid-template-columns: 130px minmax(0,1fr) 220px; align-items: end;
+      flex: 0 0 min(76vw, 940px); min-height: min(62svh,590px); margin: 0; padding: clamp(34px,4.3vw,62px); overflow: hidden;
+      border: 0; border-radius: 0; color: #111; background: #efefec; box-shadow: none;
+      scroll-snap-align: start;
+    }
+    .goetz-inspired .project-card:nth-child(2) { background: #dfe3e6; }
+    .goetz-inspired .project-card:nth-child(3) { background: #e8e5df; }
+    .goetz-inspired .project-card::before {
+      content: ""; position: absolute; width: min(58vw,720px); aspect-ratio: 1; right: -12%; top: -30%;
+      border: 1px solid rgba(17,17,17,.13); border-radius: 50%; transition: transform 1.1s cubic-bezier(.22,1,.36,1);
+    }
+    .goetz-inspired .project-card::after {
+      content: ""; position: absolute; width: min(37vw,470px); aspect-ratio: 1; right: 5%; top: -6%;
+      border: 1px dashed rgba(17,17,17,.18); border-radius: 50%; transition: transform 1.1s cubic-bezier(.22,1,.36,1);
+    }
+    .goetz-inspired .project-card:hover { transform: none; box-shadow: none; }
+    .goetz-inspired .project-card:hover::before { transform: translate(-3%,5%) rotate(12deg); }
+    .goetz-inspired .project-card:hover::after { transform: translate(4%,-3%) rotate(-18deg); }
+    .goetz-inspired .project-number,
+    .goetz-inspired .project-card > div,
+    .goetz-inspired .project-detail { position: relative; z-index: 2; }
+    .goetz-inspired .project-number { font-size: 13px; font-weight: 700; letter-spacing: .14em; align-self: start; }
+    .goetz-inspired .project-card h3 { max-width: 820px; min-height: 0; font-size: clamp(34px,5vw,70px); line-height: 1; }
+    .goetz-inspired .project-meta { color: #6d737d; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .goetz-inspired .project-summary { max-width: 720px; color: #4e5560; font-size: clamp(15px,1.5vw,18px); }
+    .goetz-inspired .achievement-list { max-width: 700px; border-top-color: rgba(17,17,17,.18); color: #30353c; }
+    .goetz-inspired .project-detail { align-self: end; justify-self: end; border-color: #111; color: #111; background: rgba(255,255,255,.44); }
+    @keyframes paper-cue { 0%,100% { transform: translateX(0); } 50% { transform: translateX(7px); } }
+
+    .goetz-inspired #skills { background: #fafaf8; }
+    .goetz-inspired .skill-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; border-top: 1px solid #cfcfcb; }
+    .goetz-inspired .skill-card,
+    .goetz-inspired .skill-card:nth-child(n) {
+      grid-column: auto; min-height: 330px; padding: 34px 26px; border: 0; border-right: 1px solid #cfcfcb;
+      background: transparent; box-shadow: none; transform: none;
+    }
+    .goetz-inspired .skill-card:last-child { border-right: 0; }
+    .goetz-inspired .skill-card:hover,
+    .goetz-inspired .skill-card:nth-child(n):hover { transform: translateY(-3px); background: #f1f1ee; }
+    .goetz-inspired .skill-card h3 { font-size: clamp(22px,2.2vw,31px); }
+
+    .goetz-inspired #awards { min-height: auto; background: #171717; }
+    .goetz-inspired #awards .section-head { border: 0; }
+    .goetz-inspired #awards .award-card { min-height: 0; background: transparent; }
+    .goetz-inspired #activities { background: #fff; }
+    .goetz-inspired #activities .swipe-row { grid-auto-columns: minmax(340px,42%); }
+    .goetz-inspired #language { background: #f2f2ef; }
+
+    @media (max-width: 960px) {
+      .goetz-inspired .profile-hero { grid-template-columns: minmax(0,1fr) 190px; gap: 52px; }
+      .goetz-inspired .project-card,
+      .goetz-inspired .project-card:nth-child(even) { flex-basis: min(82vw,780px); grid-template-columns: 80px minmax(0,1fr); }
+      .goetz-inspired .project-detail { grid-column: 2; margin-top: 28px; justify-self: start; }
+      .goetz-inspired .skill-grid { grid-template-columns: repeat(2,1fr); }
+      .goetz-inspired .skill-card:nth-child(2) { border-right: 0; }
+      .goetz-inspired .skill-card { border-bottom: 1px solid #cfcfcb; }
+    }
+    @media (max-width: 760px) {
+      .goetz-inspired .nav-shell,
+      .goetz-inspired .profile-grid,
+      .goetz-inspired section > .container { width: min(100% - 32px, 1380px); }
+      .goetz-inspired .profile { min-height: 88svh; padding-top: calc(var(--nav-height) + 70px); }
+      .goetz-inspired .profile-hero { grid-template-columns: 1fr; gap: 38px; }
+      .goetz-inspired .profile-visual { order: -1; width: 180px; min-height: 180px; }
+      .goetz-inspired .profile-photo { width: 116px; height: 116px; }
+      .goetz-inspired .profile h1 { font-size: clamp(58px,18vw,84px); }
+      .goetz-inspired .profile-focus { font-size: 17px; }
+      .goetz-inspired .section-head { padding-left: 30px; }
+      .goetz-inspired .section-head::before { left: 0; }
+      .goetz-inspired #projects .container { width: 100%; }
+      .goetz-inspired #projects .section-head { margin-inline: 16px; }
+      .goetz-inspired .project-grid { gap: 14px; padding-inline: 16px; scroll-padding-inline: 16px; }
+      .goetz-inspired .paper-scroll-cue { margin: -25px 16px 22px; }
+      .goetz-inspired .project-card,
+      .goetz-inspired .project-card:nth-child(even) { display: flex; flex: 0 0 86vw; min-height: 560px; padding: 34px 22px; }
+      .goetz-inspired .project-card h3 { font-size: clamp(34px,10vw,50px); }
+      .goetz-inspired .project-card::before { width: 430px; right: -230px; top: -100px; }
+      .goetz-inspired .project-card::after { width: 270px; right: -80px; top: 30px; }
+      .goetz-inspired .project-detail { align-self: flex-start; }
+      .goetz-inspired .skill-grid { grid-template-columns: 1fr; }
+      .goetz-inspired .skill-card,
+      .goetz-inspired .skill-card:nth-child(n) { min-height: 230px; border-right: 0; }
+      .goetz-inspired #activities .swipe-row { grid-auto-columns: minmax(280px,86%); }
+    }
+    /* 검정 테마 미리보기: body의 dark-preview 클래스만 제거하면 기존 밝은 테마로 복원 */
+    body.goetz-inspired.dark-preview { color: #f3f3ef; background: #0d0d0d; }
+    .dark-preview .site-header {
+      background: rgba(13,13,13,.84); border-bottom: 1px solid rgba(255,255,255,.08);
+      box-shadow: 0 10px 30px rgba(0,0,0,.12);
+    }
+    .dark-preview .logo,
+    .dark-preview .nav-links a { color: #f3f3ef; }
+    .dark-preview .nav-links a::after { background: #f3f3ef; }
+    .dark-preview .menu-toggle { border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.06); }
+    .dark-preview .menu-toggle span { background: #fff; }
+
+    .dark-preview .profile { background: #0d0d0d; }
+    .dark-preview .profile-focus { color: #c7c7c1; }
+    .dark-preview .profile-photo { border-color: #5c5c58; background: #1b1b1b; }
+    .dark-preview .profile-visual .profile-photo-wrap::after { color: #777772; }
+    .dark-preview .tag { color: #e8e8e3; border-color: #4d4d49; background: #161616; }
+    .dark-preview .button { color: #f3f3ef; border-color: #777772; background: transparent; }
+    .dark-preview .button-primary { color: #111; border-color: #f3f3ef; background: #f3f3ef; }
+    .dark-preview .button:hover { border-color: #d7d7d1; box-shadow: 0 8px 22px rgba(255,255,255,.08); }
+
+    .dark-preview section:not(.profile) { background: #0d0d0d; }
+    .dark-preview .eyebrow,
+    .dark-preview .section-intro,
+    .dark-preview .plain-list,
+    .dark-preview .institution,
+    .dark-preview .edu-meta,
+    .dark-preview .swipe-hint { color: #989892; }
+    .dark-preview .section-head::before { color: #60605c; }
+    .dark-preview .section-icon { filter: grayscale(1); opacity: .72; }
+
+    .dark-preview #projects { background: #0d0d0d; }
+    .dark-preview .paper-scroll-cue { color: #777772; }
+    .dark-preview .paper-scroll-cue::after { color: #f3f3ef; }
+    .dark-preview .project-card,
+    .dark-preview .project-card:nth-child(even) { color: #f3f3ef; background: #181818; }
+    .dark-preview .project-card:nth-child(2) { background: #1b2024; }
+    .dark-preview .project-card:nth-child(3) { background: #24211e; }
+    .dark-preview .project-card::before,
+    .dark-preview .project-card::after { border-color: rgba(255,255,255,.16); }
+    .dark-preview .project-meta,
+    .dark-preview .project-summary,
+    .dark-preview .achievement-list { color: #babcb9; }
+    .dark-preview .achievement-list { border-top-color: rgba(255,255,255,.18); }
+    .dark-preview .project-detail { color: #f3f3ef; border-color: #b8b8b2; background: rgba(255,255,255,.04); }
+
+    .dark-preview #skills { background: #111; }
+    .dark-preview .skill-grid { border-top-color: #3d3d39; }
+    .dark-preview .skill-card,
+    .dark-preview .skill-card:nth-child(n) { border-color: #3d3d39; background: transparent; }
+    .dark-preview .skill-card:hover,
+    .dark-preview .skill-card:nth-child(n):hover { background: #191919; }
+    .dark-preview .skill-index { color: #777772; }
+    .dark-preview .skill-icon svg { filter: grayscale(.25) brightness(1.25); }
+
+    .dark-preview #awards { background: #080808; }
+    .dark-preview #activities { background: #101010; }
+    .dark-preview .activity-card,
+    .dark-preview .training-card,
+    .dark-preview .edu-card,
+    .dark-preview .award-card { color: #f3f3ef; border-color: #3d3d39; background: #151515; }
+    .dark-preview #language { background: #151515; }
+    .dark-preview #language .academic-card,
+    .dark-preview #language .language-card { color: #f3f3ef; border-color: #464641; background: transparent; }
+    .dark-preview .timeline::before,
+    .dark-preview .timeline-item::before { border-color: #62625d; background: #151515; }
+    .dark-preview .content-group-title { border-bottom-color: #3d3d39; }
+
+    .dark-preview .modal { color: #f3f3ef; background: rgba(0,0,0,.84); }
+    .dark-preview .modal-panel { background: #141414; border-color: #4a4a45; }
+    .dark-preview .modal-section { border-color: #3e3e3a; background: #191919; }
+    .dark-preview .modal-close { color: #fff; border-color: #696963; background: #1b1b1b; }
+    .dark-preview .scheme-frame { border-color: #3e3e3a; background: #fff; }
+
+    @media (max-width: 760px) {
+      .dark-preview .nav-links { background: rgba(20,20,20,.97); border-bottom-color: #353531; }
+      .dark-preview .nav-links a { border-color: #393935; background: linear-gradient(145deg,#202020,#171717); }
+      .modal.info-mode .timeline { grid-template-columns: 1fr; }
+    }
+    /* Yev Tam 레퍼런스 기반: 중앙 인물 Hero + 하단 Apple 스타일 도크 */
+    body.yevtam-inspired { --nav-height: 0px; color: #161616; background: #efefed; }
+    body.yevtam-inspired::after { display: none; }
+    .yevtam-inspired main { padding-bottom: 118px; }
+    .yevtam-inspired .scene-rail,
+    .yevtam-inspired .kinetic-word { display: none; }
+    .yevtam-inspired .site-header {
+      position: fixed; z-index: 100; top: auto; right: auto; bottom: 22px; left: 50%;
+      width: auto; height: auto; transform: translateX(-50%); overflow: visible;
+      border: 1px solid rgba(255,255,255,.86); border-radius: 24px;
+      background: rgba(239,239,237,.96); box-shadow: 0 16px 44px rgba(41,43,46,.13), inset 0 1px rgba(255,255,255,.95);
+      backdrop-filter: blur(22px) saturate(132%); -webkit-backdrop-filter: blur(22px) saturate(132%);
+      animation: dock-arrive .85s .45s cubic-bezier(.22,1,.36,1) both;
+    }
+    .yevtam-inspired .nav-shell { width: auto; min-height: 0; padding: 10px; }
+    .yevtam-inspired .logo,
+    .yevtam-inspired .menu-toggle { display: none; }
+    .yevtam-inspired .nav-links { display: flex; align-items: center; gap: 7px; }
+    .yevtam-inspired .nav-wrap { width: auto; justify-content: center; padding: 8px; }
+    .yevtam-inspired .nav-links li { display: block; }
+    .yevtam-inspired .nav-links a {
+      position: relative; display: grid; width: 54px; height: 54px; place-items: center; padding: 0;
+      border: 1px solid rgba(255,255,255,.64); border-radius: 15px; color: #111; background: #d8dadb;
+      box-shadow: inset 0 1px rgba(255,255,255,.72), 0 4px 12px rgba(26,28,30,.08);
+      transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s ease, background .25s ease;
+    }
+    .yevtam-inspired .nav-links li:nth-child(1) a { background: #e4c94b; }
+    .yevtam-inspired .nav-links li:nth-child(2) a { background: #71a99b; }
+    .yevtam-inspired .nav-links li:nth-child(3) a { color: #fff; background: #171717; }
+    .yevtam-inspired .nav-links li:nth-child(4) a { background: #d98267; }
+    .yevtam-inspired .nav-links li:nth-child(5) a { background: #b7cad0; }
+    .yevtam-inspired .nav-links li:nth-child(6) a { background: #aab0b7; }
+    .yevtam-inspired .nav-links li:nth-child(7) a { color: #fff; background: #5d7691; }
+    .yevtam-inspired .nav-links li:nth-child(8) a { color: #fff; background: #318ab6; }
+    .yevtam-inspired .nav-links a::after { display: none; }
+    .yevtam-inspired .nav-links a:hover,
+    .yevtam-inspired .nav-links a.active { transform: translateY(-7px) scale(1.04); box-shadow: 0 12px 22px rgba(20,22,24,.16), inset 0 1px rgba(255,255,255,.76); }
+    .yevtam-inspired .dock-icon { font-family: Inter, Pretendard, sans-serif; font-size: 25px; font-weight: 650; line-height: 1; }
+    .yevtam-inspired .dock-home-image { width: 38px; height: 38px; object-fit: contain; }
+    .yevtam-inspired .dock-label {
+      position: absolute; bottom: calc(100% + 12px); left: 50%; padding: 5px 8px; transform: translate(-50%,5px);
+      border-radius: 6px; color: #fff; background: rgba(17,17,17,.86); opacity: 0; pointer-events: none;
+      font-size: 10px; font-weight: 650; white-space: nowrap; transition: opacity .2s ease, transform .2s ease;
+    }
+    .yevtam-inspired .nav-links a:hover .dock-label,
+    .yevtam-inspired .nav-links a:focus-visible .dock-label { opacity: 1; transform: translate(-50%,0); }
+
+    .yevtam-inspired .profile {
+      min-height: 100svh; padding: 64px 24px 142px; align-items: center; background: #efefed;
+    }
+    .yevtam-inspired .profile::before { display: none; }
+    .yevtam-inspired .profile-grid { width: min(100%,1080px); }
+    .yevtam-inspired .profile-hero { display: flex; flex-direction: column; gap: 12px; max-width: 920px; margin: 0 auto; }
+    .yevtam-inspired .profile-visual { order: -1; width: 180px; min-height: 174px; margin: 0 auto 0; border: 0; background: transparent; box-shadow: none; animation: none; }
+    .yevtam-inspired .profile-visual::before,
+    .yevtam-inspired .profile-visual::after,
+    .yevtam-inspired .visual-axis,
+    .yevtam-inspired .visual-label,
+    .yevtam-inspired .visual-number,
+    .yevtam-inspired .visual-caption { display: none; }
+    .yevtam-inspired .profile-photo-wrap { margin: 0; }
+    .yevtam-inspired .profile-photo { width: 146px; height: 146px; border: 0; box-shadow: 0 16px 34px rgba(27,29,31,.10); animation: hero-float 7s ease-in-out infinite; }
+    .yevtam-inspired .profile-visual .profile-photo-wrap::after { display: none; }
+    .yevtam-inspired .profile-content { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .yevtam-inspired .profile .eyebrow { order: 2; justify-content: center; margin: 0 0 42px; color: #777b80; }
+    .yevtam-inspired .profile h1 { order: 1; margin: 0 0 34px; font-size: clamp(24px,3vw,31px); line-height: 1.2; letter-spacing: -.035em; }
+    .yevtam-inspired .profile-copy { order: 3; max-width: 920px; margin: 0 auto 34px; }
+    .yevtam-inspired .profile-focus {
+      width: 100%; max-width: 920px; margin-inline: auto; color: #181818; font-family: Inter, Pretendard, sans-serif; text-align: center;
+      font-size: clamp(40px,6.6vw,78px); font-weight: 480; line-height: 1.02; letter-spacing: -.06em;
+    }
+    .yevtam-inspired .profile-intro {
+      max-width: 760px; margin: 22px auto 0; color: #555b66;
+      font-size: clamp(15px,1.45vw,18px); line-height: 1.8; letter-spacing: -.015em;
+    }
+    .yevtam-inspired .profile-intro p { margin: 0; }
+    .yevtam-inspired .profile-intro p + p { margin-top: 14px; }
+    .yevtam-inspired .profile-keywords { order: 4; justify-content: center; margin: 0 auto 30px; }
+    .yevtam-inspired .tag { color: #33383d; border-color: #c8c9c7; background: rgba(255,255,255,.42); }
+    .yevtam-inspired .profile .actions { order: 5; justify-content: center; }
+    .yevtam-inspired .button { color: #111; border-color: #777; background: rgba(255,255,255,.48); }
+    .yevtam-inspired .button-primary { color: #fff; border-color: #171717; background: #171717; }
+
+    .yevtam-inspired section:not(.profile) { color: #171717; background: #efefed; }
+    .yevtam-inspired #projects { background: #efefed; }
+    .yevtam-inspired #skills { background: #e4e5e3; }
+    .yevtam-inspired #awards { color: #f4f4f0; background: #1a1a1a; }
+    .yevtam-inspired #language { background: #e9e9e6; }
+    .yevtam-inspired .project-card:nth-child(1) { background: #dedfdd; }
+    .yevtam-inspired .project-card:nth-child(2) { color: #171717; background: #d6dadd; }
+    .yevtam-inspired .project-card:nth-child(3) { background: #e2ddd7; }
+    .yevtam-inspired .project-summary,
+    .yevtam-inspired .achievement-list,
+    .yevtam-inspired .project-meta { color: #4f555c; }
+    .yevtam-inspired .project-detail { color: #111; border-color: #777; background: rgba(255,255,255,.35); }
+    .yevtam-inspired .skill-card { color: #171717; }
+    .yevtam-inspired .modal { color: #171717; }
+    .yevtam-inspired .modal-panel { background: #efefed; }
+    .yevtam-inspired .modal-section { background: #f7f7f5; }
+
+    @keyframes dock-arrive { from { opacity: 0; transform: translate(-50%,28px) scale(.94); } to { opacity: 1; transform: translate(-50%,0) scale(1); } }
+
+    @media (max-width: 760px) {
+      .yevtam-inspired main { padding-bottom: 94px; }
+      .yevtam-inspired .site-header { bottom: 10px; max-width: calc(100% - 18px); border-radius: 19px; }
+      .yevtam-inspired .nav-shell { max-width: 100%; padding: 7px; overflow-x: auto; scrollbar-width: none; }
+      .yevtam-inspired .nav-shell::-webkit-scrollbar { display: none; }
+      .yevtam-inspired .nav-links { display: flex; gap: 5px; padding: 0; background: transparent; border: 0; box-shadow: none; }
+      .yevtam-inspired .nav-links li:last-child { grid-column: auto; }
+      .yevtam-inspired .nav-links a { width: 45px; height: 45px; padding: 0; border-radius: 12px; }
+      .yevtam-inspired .dock-icon { font-size: 21px; }
+      .yevtam-inspired .profile { min-height: 100svh; padding: 48px 16px 116px; }
+      .yevtam-inspired .profile-visual { width: 136px; min-height: 132px; }
+      .yevtam-inspired .profile-photo { width: 116px; height: 116px; }
+      .yevtam-inspired .profile h1 { font-size: 23px; margin-bottom: 28px; }
+      .yevtam-inspired .profile .eyebrow { margin-bottom: 32px; }
+      .yevtam-inspired .profile-focus { font-size: clamp(34px,10.5vw,50px); }
+    }
+    /* 홈은 Hero → Skills → Papers, 나머지는 반원 전환형 독립 패널 */
+    .yevtam-inspired .paper-scroll-cue { display: none; }
+    .yevtam-inspired #projects .container { width: min(100% - 48px,1180px); }
+    .yevtam-inspired .project-grid {
+      display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px;
+      max-width: 1180px; margin: 0 auto; padding: 0; overflow: visible; cursor: default;
+      scroll-snap-type: none;
+    }
+    .yevtam-inspired .project-card,
+    .yevtam-inspired .project-card:nth-child(even) {
+      display: flex; flex: none; min-height: 500px; padding: 32px; flex-direction: column; align-items: stretch;
+      color: #171717; border: 1px solid rgba(17,17,17,.10); border-radius: 24px;
+    }
+    .yevtam-inspired .project-card::before { width: 330px; right: -170px; top: -135px; }
+    .yevtam-inspired .project-card::after { width: 205px; right: -82px; top: 25px; }
+    .yevtam-inspired .project-number { display: flex; justify-content: space-between; align-self: stretch; font-size: 11px; }
+    .yevtam-inspired .project-card h3 { margin-top: auto; min-height: 0; font-size: clamp(27px,3vw,39px); line-height: 1.06; }
+    .yevtam-inspired .project-teaser { margin: 20px 0 28px; color: #535960; font-size: 15px; line-height: 1.7; }
+    .yevtam-inspired .project-detail { width: 100%; margin-top: 0; align-self: stretch; justify-self: stretch; }
+
+    .app-panel {
+      position: fixed; z-index: 180; inset: 0; visibility: hidden; overflow: hidden;
+      color: #171717; background: #e7e7e4; padding: 0;
+      clip-path: circle(0% at 50% 100%);
+      will-change: clip-path;
+    }
+    .app-panel.open { visibility: visible; }
+    .app-panel.open.settled { clip-path: none; }
+    .panel-transition-wave {
+      position: fixed; z-index: 4; inset: 0; pointer-events: none;
+    }
+    .reveal-circle {
+      position: fixed; z-index: 500; border-radius: 50%; pointer-events: none;
+      transform: translate(-50%, -50%) scale(0); will-change: transform, opacity;
+    }
+    .app-panel.instant-close { transition: none !important; }
+    .app-panel-scroll { position: relative; z-index: 1; height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+    .app-panel-content { width: min(100% - 48px,1180px); margin: 0 auto; padding: 142px 0 0px; will-change: clip-path; }
+    .app-panel-content.panel-content-enter {
+      transform-origin: 50% 100%;
+      animation: panel-content-enter .68s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes panel-content-enter {
+      from { opacity: .15; transform: translateY(72px) scale(.985); clip-path: inset(100% 0 0 round 34px 34px 0 0); }
+      55% { opacity: 1; }
+      to { opacity: 1; transform: translateY(0) scale(1); clip-path: inset(0 round 0); }
+    }
+    .app-panel-content > .container,
+    .app-panel-content > .content-group { width: 100%; max-width: none; }
+    .app-panel-content .section-head { margin-bottom: 54px; }
+    .app-panel-content .section-head h2 { font-size: clamp(46px,7vw,88px); }
+    .app-panel-content .content-group-title { font-size: clamp(42px,6vw,76px); }
+    .app-panel-content .timeline { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+    .app-panel-content .timeline::before,
+    .app-panel-content .timeline-item::before { display: none; }
+    .app-panel-content .timeline-item { margin: 0; }
+    .app-panel-content .activity-card,
+    .app-panel-content .edu-card { height: 100%; min-height: 260px; border-radius: 20px; background: rgba(255,255,255,.62); }
+    .app-panel-content .swipe-hint { display: none; }
+    .app-panel-content #awards,
+    .app-panel-content #language,
+    .app-panel-content #contact { display: block !important; }
+    .app-panel-content .contact-panel { color: #f3f3ef; border-radius: 26px; }
+    .app-back {
+      position: fixed; z-index: 230; top: 25px; left: 28px; display: inline-flex; min-height: 40px; align-items: center;
+      padding: 7px 15px; border: 1px solid rgba(17,17,17,.18); border-radius: 999px; color: #333;
+      background: rgba(255,255,255,.94); backdrop-filter: blur(14px); cursor: pointer;
+      opacity: 0; transform: translateY(-8px); transition: opacity .3s .45s ease, transform .3s .45s ease;
+    }
+    .app-panel.open .app-back { opacity: 1; transform: translateY(0); }
+    body.panel-open { overflow: hidden; }
+    body.panel-open .site-header { top: 16px; bottom: auto; z-index: 220; animation: none; }
+    body.panel-open .nav-links a:hover,
+    body.panel-open .nav-links a.active { transform: translateY(7px) scale(1.04); }
+    body.panel-open .dock-label { top: calc(100% + 12px); bottom: auto; }
+    body.panel-open .nav-links a:hover .dock-label,
+    body.panel-open .nav-links a:focus-visible .dock-label { transform: translate(-50%,0); }
+
+    @media (max-width: 900px) {
+      .yevtam-inspired .project-grid { grid-template-columns: repeat(3,minmax(270px,1fr)); overflow-x: auto; padding-bottom: 10px; }
+      .yevtam-inspired .project-card,
+      .yevtam-inspired .project-card:nth-child(even) { min-height: 460px; }
+    }
+    @media (max-width: 760px) {
+      .yevtam-inspired #projects .container { width: min(100% - 32px,1180px); }
+      .yevtam-inspired .project-grid { display: grid; grid-template-columns: 1fr; overflow: visible; }
+      .yevtam-inspired .project-card,
+      .yevtam-inspired .project-card:nth-child(even) { min-height: 430px; padding: 27px; border-radius: 20px; }
+      .app-panel-content { width: min(100% - 32px,1180px); padding-top: 122px; }
+      .app-panel-content .timeline { grid-template-columns: 1fr; }
+      .app-back { top: 16px; left: 12px; min-height: 36px; padding: 6px 11px; }
+      body.panel-open .site-header { top: 10px; max-width: calc(100% - 118px); }
+    }
+    /* iOS 도크 질감 보강 */
+    .yevtam-inspired .site-header {
+      border-color: rgba(255,255,255,.94);
+      background: linear-gradient(145deg,rgba(255,255,255,.52),rgba(224,226,226,.32));
+      box-shadow: 0 18px 48px rgba(39,42,45,.16), inset 0 1px 1px rgba(255,255,255,1), inset 0 -1px rgba(255,255,255,.48);
+      backdrop-filter: blur(30px) saturate(150%); -webkit-backdrop-filter: blur(30px) saturate(150%);
+    }
+    .yevtam-inspired .nav-shell { position: relative; }
+    .yevtam-inspired .nav-shell::before {
+      content: ""; position: absolute; inset: 3px 7px auto; height: 42%; border-radius: 18px;
+      background: linear-gradient(rgba(255,255,255,.48),rgba(255,255,255,0)); pointer-events: none;
+    }
+    .yevtam-inspired .nav-links { position: relative; z-index: 1; }
+    .yevtam-inspired .nav-links a {
+      overflow: visible; border-color: rgba(255,255,255,.72); border-radius: 16px;
+      box-shadow: inset 0 1px rgba(255,255,255,.78), inset 0 -1px rgba(0,0,0,.08), 0 5px 13px rgba(30,33,36,.13);
+    }
+    .yevtam-inspired .nav-links a::before {
+      content: ""; position: absolute; inset: 2px 5px auto; height: 42%; border-radius: 12px;
+      background: linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,0)); pointer-events: none;
+    }
+    .yevtam-inspired .nav-links li:nth-child(1) a { color: #111; background: linear-gradient(145deg,#ffc45b,#f5a623); }
+    .yevtam-inspired .nav-links li:nth-child(2) a { background: linear-gradient(145deg,#83bfa7,#4e9278); }
+    .yevtam-inspired .nav-links li:nth-child(3) a { color: #17324d; background: linear-gradient(145deg,#b9d9ff,#7fb2ee); }
+    .yevtam-inspired .nav-links li:nth-child(4) a { color: #111; background: linear-gradient(145deg,#f0b95c,#d58b31); }
+    .yevtam-inspired .nav-links li:nth-child(5) a { color: #fff; background: linear-gradient(145deg,#252525,#080808); }
+    .yevtam-inspired .nav-links li:nth-child(6) a { color: #fff; background: linear-gradient(145deg,#7d8da3,#526278); }
+    .yevtam-inspired .nav-links li:nth-child(7) a { color: #fff; background: linear-gradient(145deg,#44a7d2,#1778aa); }
+    .yevtam-inspired .nav-links li:nth-child(5) { display: flex; align-items: center; gap: 12px; }
+    .yevtam-inspired .nav-links li:nth-child(5)::after {
+      content: ""; width: 1px; height: 34px; margin-left: 2px; flex: 0 0 auto;
+      background: rgba(57,64,68,.32); box-shadow: 1px 0 rgba(255,255,255,.62);
+    }
+    .yevtam-inspired .dock-emoji { font-family: "Apple Color Emoji","Segoe UI Emoji",sans-serif; font-size: 26px; filter: saturate(.9); }
+    /* 가독성 복원: 이전 포트폴리오의 타이포와 카드 비율 */
+    .yevtam-inspired {
+      font-family: Pretendard, SUIT, Inter, "Noto Sans KR", sans-serif;
+      font-size: 16px; line-height: 1.7;
+    }
+    .yevtam-inspired h1,
+    .yevtam-inspired h2,
+    .yevtam-inspired h3 { font-family: Pretendard, SUIT, Inter, "Noto Sans KR", sans-serif; }
+    .yevtam-inspired .profile-focus {
+      max-width: 680px; font-size: clamp(22px,2.65vw,31px); font-weight: 700; line-height: 1.3; letter-spacing: -.035em;
+    }
+    .yevtam-inspired .profile-grid { transform: translateY(-28px); }
+    .yevtam-inspired .profile h1 { margin-bottom: 22px; }
+    .yevtam-inspired .profile .eyebrow { margin-bottom: 26px; }
+    .yevtam-inspired .profile-copy { margin-bottom: 20px; }
+    .yevtam-inspired .profile-keywords { margin-top: 0; margin-bottom: 58px; }
+    .yevtam-inspired .section-head { margin-bottom: 48px; padding-left: 0; justify-content: center; text-align: center; }
+    .yevtam-inspired .section-head::before { display: none; }
+    .yevtam-inspired .section-head h2,
+    .app-panel-content .section-head h2 { font-size: clamp(36px,4.6vw,52px); line-height: 1.12; letter-spacing: -.045em; }
+    .yevtam-inspired .section-head .eyebrow { justify-content: center; }
+
+    .yevtam-inspired .skill-grid {
+      display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; max-width: 1180px; margin: 0 auto;
+      border: 0;
+    }
+    .yevtam-inspired .skill-card,
+    .yevtam-inspired .skill-card:nth-child(n) {
+      grid-column: auto; display: grid; grid-template-rows: auto 44px minmax(62px,auto) 1fr;
+      align-content: start; min-height: 220px; height: 100%; padding: 22px 20px;
+      border: 1px solid #d0d0cc; border-top-color: #111; border-radius: 7px; background: rgba(255,255,255,.36); transform: none;
+    }
+    .yevtam-inspired .skill-card:nth-child(n):hover { transform: translateY(-3px); background: rgba(255,255,255,.62); }
+    .yevtam-inspired .skill-card h3 { margin: 15px 0 8px; font-size: clamp(20px,2vw,25px); line-height: 1.22; }
+    .yevtam-inspired .skill-index { font-size: 13px; }
+    .yevtam-inspired .skill-icon { align-self: end; margin-top: 0; }
+
+    /* Hero 다음에 연구 역량과 논문을 짧고 연속적인 흐름으로 배치 */
+    .yevtam-inspired #skills { padding: 30px 0 38px; }
+    .yevtam-inspired #projects { padding: 38px 0 54px; }
+    .yevtam-inspired #skills .section-head,
+    .yevtam-inspired #projects .section-head { margin-bottom: 26px; }
+    .yevtam-inspired main #skills .section-head h2,
+    .yevtam-inspired main #projects .section-head h2 {
+      font-size: clamp(24px,3vw,31px); font-weight: 800; line-height: 1.2;
+      letter-spacing: -.055em;
+    }
+    .yevtam-inspired main #skills .section-head .eyebrow,
+    .yevtam-inspired main #projects .section-head .eyebrow {
+      margin-bottom: 13px; font-size: 12px; font-weight: 800; letter-spacing: .19em;
+    }
+    .yevtam-inspired main #skills .section-title-row,
+    .yevtam-inspired main #projects .section-title-row { justify-content: center; }
+    .yevtam-inspired main .home-showcase-reveal.section-head {
+      opacity: 0; transform: translateY(24px) scale(.97); clip-path: inset(0 0 100% 0);
+      transition: opacity .48s ease, transform .65s cubic-bezier(.22,1,.36,1), clip-path .7s cubic-bezier(.22,1,.36,1);
+    }
+    .yevtam-inspired main .home-showcase-reveal.section-head.visible {
+      opacity: 1; transform: none; clip-path: inset(0);
+    }
+    .yevtam-inspired main :is(#skills,#projects) .home-showcase-reveal:is(.skill-card,.project-card) {
+      opacity: 0; transform: perspective(900px) translateY(38px) rotateX(7deg) scale(.975);
+      transform-origin: 50% 100%;
+      transition: opacity .46s ease, transform .7s cubic-bezier(.22,1,.36,1), box-shadow .28s ease;
+    }
+    .yevtam-inspired main :is(#skills,#projects) .home-showcase-reveal:is(.skill-card,.project-card).visible {
+      opacity: 1; transform: perspective(900px) translateY(0) rotateX(0) scale(1);
+    }
+    .yevtam-inspired #projects .paper-scroll-cue { display: none; }
+    .yevtam-inspired #projects .project-grid {
+      display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px;
+      max-width: 1180px; margin: 0 auto; padding: 0; overflow: visible;
+    }
+    .yevtam-inspired #projects .project-card,
+    .yevtam-inspired #projects .project-card:nth-child(even) {
+      display: flex; min-height: 365px; padding: 24px 23px; flex-direction: column;
+      border: 1px solid #c9c9c5; border-top-color: #111; border-radius: 7px;
+    }
+    .yevtam-inspired #projects .project-card::before,
+    .yevtam-inspired #projects .project-card::after { display: none; }
+    .yevtam-inspired #projects .project-card h3 { margin-top: auto; font-size: clamp(21px,1.9vw,26px); line-height: 1.16; }
+    .yevtam-inspired #projects .project-teaser { margin: 18px 0 24px; font-size: 14px; line-height: 1.68; }
+    .yevtam-inspired #projects .project-teaser-list { padding-left: 18px; }
+    .yevtam-inspired #projects .project-teaser-list li + li { margin-top: 7px; }
+    .yevtam-inspired #projects .project-detail { width: 100%; min-height: 48px; }
+
+    .app-panel-page-projects .paper-scroll-cue { display: none; }
+    .app-panel-page-projects .project-grid {
+      display: grid; grid-template-columns: 1fr; gap: 22px; overflow: visible; padding: 0;
+    }
+    .app-panel-page-projects .project-card,
+    .app-panel-page-projects .project-card:nth-child(even) {
+      display: grid; grid-template-columns: minmax(360px,1.08fr) minmax(300px,.92fr); grid-template-rows: auto auto 1fr auto;
+      position: relative; align-content: start; gap: 18px 42px; min-height: 0; margin-top: 0; padding: 30px; overflow: hidden; color: #171717;
+      border: 1px solid rgba(72,88,96,.20); border-radius: 22px; background: rgba(245,248,249,.68);
+    }
+    .app-panel-page-projects .project-card::before,
+    .app-panel-page-projects .project-card::after { display: none; }
+    .app-panel-page-projects .project-number { display: flex; grid-column: 1 / -1; align-items: baseline; justify-content: space-between; gap: 14px; font-size: clamp(18px,1.8vw,23px); font-weight: 800; }
+    .app-panel-page-projects .project-type { color: #6c737d; font-size: 14px; font-weight: 700; letter-spacing: -.01em; }
+    .app-panel-page-projects .project-card h3 {
+      position: static; grid-column: 2; grid-row: 2; width: auto; margin: 0;
+      text-align: left; font-size: clamp(23px,2.35vw,33px); line-height: 1.12;
+    }
+    .app-panel-page-projects .project-teaser { grid-column: 2; grid-row: 3; align-self: start; margin: 0; font-size: 16px; line-height: 1.75; }
+    .app-panel-page-projects .project-detail { grid-column: 2; grid-row: 4; width: 100%; min-height: 50px; }
+    .project-scheme-preview { display: none; margin: 0; overflow: hidden; border-radius: 15px; }
+    .project-scheme-preview img { display: block; width: 100%; height: auto; object-fit: contain; }
+    .app-panel-page-projects .project-scheme-preview {
+      display: flex; grid-column: 1; grid-row: 2 / 5; align-self: stretch; align-items: flex-end;
+      min-height: 0; margin-top: 4px;
+    }
+    .app-panel-page-projects .project-scheme-preview img { width: 100%; height: auto; margin-top: auto; }
+    .app-panel-page-projects .project-card:first-child .project-scheme-preview { aspect-ratio: auto; }
+    .app-panel-page-projects .project-card:first-child .project-scheme-preview img { transform: none; }
+
+    .app-panel-page-activities-all > .section-head { margin-bottom: 44px; }
+    .app-panel-page-activities-all .content-group { margin-bottom: 78px; }
+    .app-panel-page-activities-all .content-group:last-child { margin-bottom: 0; }
+    .app-panel-page-activities-all .content-group-title {
+      margin-bottom: 24px; padding-bottom: 12px; font-size: clamp(23px,2.6vw,31px); border-bottom: 1px solid #bfc0bd;
+    }
+    .app-panel-page-activities-all .timeline {
+      display: grid; grid-template-columns: 1fr; grid-auto-flow: row; gap: 0;
+      width: 100%; overflow: visible; scroll-snap-type: none;
+    }
+    .app-panel-page-activities-all .timeline::before,
+    .app-panel-page-activities-all .timeline-item::before { display: none; }
+    .app-panel-page-activities-all .timeline-item { margin: 0; }
+    .app-panel-page-activities-all .activity-card,
+    .app-panel-page-activities-all .edu-card {
+      width: 100%; min-height: 0; height: auto; margin: 0; padding: 28px 8px 32px 34px;
+      border: 0; border-top: 1px solid rgba(17,17,17,.22); border-radius: 0; background: transparent; box-shadow: none;
+    }
+    .app-panel-page-activities-all .activity-card:hover,
+    .app-panel-page-activities-all .edu-card:hover { transform: none; box-shadow: none; }
+    .app-panel-page-activities-all .timeline { position: relative; padding-left: 26px; }
+    .app-panel-page-activities-all .timeline::after { content: ""; position: absolute; top: 0; bottom: 0; left: 7px; width: 1px; background: rgba(17,17,17,.18); }
+    .app-panel-page-activities-all .timeline-item { position: relative; }
+    .app-panel-page-activities-all .timeline-item::after { content: ""; position: absolute; z-index: 1; top: 29px; left: -24px; width: 11px; height: 11px; border: 3px solid #e1e1de; border-radius: 50%; background: #111; box-shadow: 0 0 0 1px #9da4a8; }
+    .app-panel-page-activities-all .plain-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 34px; }
+    .app-panel-page-activities-all .plain-list li { min-width: 0; }
+    .app-panel-page-activities-all .edu-top { grid-template-columns: minmax(0,1fr) auto; align-items: start; }
+    .app-panel-page-activities-all .edu-meta { min-width: 145px; white-space: nowrap; }
+
+    /* 앱 페이지는 복제된 원본 섹션의 배경을 사용하지 않고 메뉴별 한 가지 톤으로 통일 */
+    .app-panel-content,
+    .app-panel-page,
+    .app-panel-page > .container,
+    .app-panel-page > .content-group { background: transparent !important; }
+    .app-panel-page { margin: 0; padding: 0 0 0px; }
+    .app-panel-page-language .academic-card { border-color: rgba(55,92,75,.22); background: rgba(239,246,242,.46); }
+    .app-panel-page-awards .edu-card { color: #191919; border-color: rgba(121,91,30,.22); background: rgba(250,244,225,.56); }
+    .app-panel-page-awards .edu-card h3 { color: #191919; }
+    .app-panel-page-awards .institution,
+    .app-panel-page-awards .edu-meta { color: #756b58; }
+    .app-panel-page-awards .plain-list { color: #3f392f; border-top-color: rgba(121,91,30,.20); }
+    .app-panel-page-contact .contact-panel { color: #17232b; border: 1px solid rgba(31,91,119,.18); background: rgba(236,247,251,.58); }
+    .app-panel-page-contact .contact-panel .eyebrow { color: #256b8c; }
+
+    /* 메뉴 화면 전체 색상: 바깥 패널과 복제 섹션 사이에 다른 색 면이 생기지 않도록 명시적으로 고정 */
+    .app-panel-page-language,
+    .app-panel-page-language > .container,
+    .app-panel-page-language .section-head,
+    .app-panel-page-language .content-group { background: #dfe9e4 !important; }
+    .app-panel-page-language .academic-card {
+      border-color: rgba(35,72,56,.22); background: rgba(255,255,255,.34) !important;
+    }
+    /* 기본정보: 카드 대신 이력서처럼 선과 텍스트로 정리 */
+    .app-panel-page-language > .container {
+      display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 46px 72px;
+    }
+    .app-panel-page-language .section-head { grid-column: 1 / -1; margin-bottom: 8px; }
+    .app-panel-page-language .content-group { min-width: 0; margin: 0 !important; }
+    .app-panel-page-language .content-group-title {
+      margin: 0 0 24px; padding: 0; border: 0; font-size: clamp(25px,3vw,38px); letter-spacing: -.04em;
+    }
+    .app-panel-page-language .academic-grid {
+      display: block; max-width: none; margin: 0; padding-left: 24px; border-left: 2px solid rgba(23,23,23,.42);
+    }
+    .app-panel-page-language .academic-card {
+      display: grid; grid-template-columns: 142px minmax(0,1fr); align-items: start; gap: 5px 18px;
+      padding: 0; border: 0; border-radius: 0; background: transparent !important; box-shadow: none;
+    }
+    .app-panel-page-language .academic-card + .academic-card { margin-top: 28px; }
+    .app-panel-page-language .academic-period { grid-column: 1; grid-row: 1 / 3; margin: 3px 0 0; color: #55665e; font-size: 13px; font-weight: 700; }
+    .app-panel-page-language .academic-card h3 { grid-column: 2; grid-row: 1; margin: 0; font-size: clamp(19px,2vw,25px); }
+    .app-panel-page-language .academic-card p { grid-column: 2; grid-row: 2; margin: 0; color: #45534d; font-weight: 650; text-align: left; }
+    .app-panel-page-language .academic-card:hover { transform: none !important; box-shadow: none !important; }
+
+    .app-panel-page-projects,
+    .app-panel-page-projects > .container,
+    .app-panel-page-projects .section-head,
+    .app-panel-page-projects .project-grid { background: #e3e7e9 !important; }
+    .app-panel-page-projects .project-card,
+    .app-panel-page-projects .project-card:nth-child(even) {
+      border-color: rgba(46,67,78,.20); background: rgba(255,255,255,.36) !important;
+    }
+
+    .app-panel-page-awards,
+    .app-panel-page-awards > .container,
+    .app-panel-page-awards .section-head,
+    .app-panel-page-awards .timeline { background: #eee3c9 !important; }
+    .app-panel-page-awards .edu-card {
+      border-color: rgba(105,78,25,.23); background: rgba(255,255,255,.30) !important;
+    }
+
+    .app-panel-page-activities-all,
+    .app-panel-page-activities-all > .container,
+    .app-panel-page-activities-all > .section-head,
+    .app-panel-page-activities-all .content-group,
+    .app-panel-page-activities-all .timeline { background: #e1e1de !important; }
+    .app-panel-page-activities-all .activity-card,
+    .app-panel-page-activities-all .edu-card { background: #e1e1de !important; }
+
+    .app-panel-page-contact,
+    .app-panel-page-contact > .container { background: #dceaf0 !important; }
+    .app-panel-page-contact .contact-panel {
+      border-color: rgba(31,91,119,.22); background: rgba(255,255,255,.34) !important;
+    }
+    .app-panel-page-contact .contact-copy { color: #405966; font-weight: 600; }
+    .app-panel-page-contact .contact-item { color: #17232b; font-size: 15px; }
+    .app-panel-page-contact .contact-item span { color: #486675; font-weight: 750; }
+    .app-panel-page-contact .contact-item a { color: #17232b; font-weight: 750; }
+    .app-panel-page-contact .contact-panel .button:not(.button-primary) {
+      color: #17232b; border-color: #557382; background: rgba(255,255,255,.18);
+    }
+    .app-panel-page-contact .contact-name span { color: #486675; }
+
+    /* 활동내역: 타임라인 박스 + 그룹 접기/펼치기 */
+    .app-panel-page-activities-all .content-group-header {
+      display: flex; align-items: center; justify-content: flex-start; gap: 14px;
+      margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid #bfc0bd;
+    }
+    .app-panel-page-activities-all .content-group-header .content-group-title {
+      margin: 0; padding: 0; border: 0;
+    }
+    .group-toggle {
+      width: 24px; height: 30px; padding: 0; flex: 0 0 auto; border: 0;
+      border-radius: 0; color: #171717; background: transparent; cursor: pointer;
+      font-size: 23px; font-weight: 500; line-height: 1; transition: transform .2s ease;
+    }
+    .group-toggle:hover { background: transparent; transform: scale(1.08); }
+    .app-panel-page-activities-all .activity-card,
+    .app-panel-page-activities-all .edu-card {
+      margin: 0 0 12px; padding: 22px 24px; border: 1px solid rgba(17,17,17,.22);
+      border-top-color: #171717; border-radius: 5px; background: rgba(255,255,255,.24) !important;
+    }
+    .app-panel-page-activities-all .edu-card::before {
+      display: block; left: -26px; top: 27px; border-color: #e1e1de;
+    }
+    .app-panel-page-activities-all .content-group.is-collapsed .timeline { display: none; }
+    .app-panel-page-activities-all .content-group.is-collapsed { margin-bottom: 30px; }
+    .app-panel-page-activities-all > .container > .section-head { margin-bottom: 18px !important; }
+    .app-panel-page-activities-all .activity-scroll-reveal {
+      opacity: 0 !important; transform: translateY(16px) !important;
+      clip-path: none;
+      transition: opacity .5s ease, transform .56s cubic-bezier(.22,1,.36,1) !important;
+    }
+    .app-panel-page-activities-all .activity-scroll-reveal.is-visible {
+      opacity: 1 !important; transform: translateY(0) !important;
+      clip-path: none;
+    }
+
+    /* 모든 독립 메뉴의 첫 제목을 상단 도크 바로 아래에서 동일하게 시작 */
+    .app-panel-content { padding-top: 96px; }
+    .app-panel-page,
+    .app-panel-page.compact-info { min-height: 0 !important; padding-top: 0 !important; }
+    .app-panel-page > .section-head,
+    .app-panel-page > .container > .section-head {
+      min-height: 0 !important; margin-top: 0 !important; margin-bottom: 38px !important;
+      padding-top: 0 !important; transform: none !important; align-items: flex-start;
+    }
+
+    /* 앱 페이지 정보 계층: 최상단 제목보다 모든 하위 그룹 제목을 작게 */
+    .app-panel-content .content-group-title {
+      font-size: clamp(23px,2.6vw,31px); line-height: 1.2; letter-spacing: -.035em;
+    }
+
+    /* 수상 카드 중앙 정렬 및 동일한 카드 규격 */
+    .app-panel-page-awards .timeline {
+      grid-template-columns: 1fr; gap: 18px;
+      width: min(100%,1100px); margin: 0 auto;
+    }
+    .app-panel-page-awards .timeline .plain-list li { white-space: nowrap; }
+    .app-panel-page-awards .edu-card {
+      width: 100%; min-height: 0; height: 100%; margin: 0; padding: 28px;
+      border-radius: 20px;
+    }
+    .app-panel-page-awards .edu-card::before { display: none; }
+
+    /* 반응형 안전장치: 좁은 화면에서 긴 제목과 정보가 카드 밖으로 밀리지 않도록 처리 */
+    .app-panel-content,
+    .app-panel-page,
+    .app-panel-page > .container,
+    .app-panel-page :is(.skill-card,.project-card,.edu-card,.academic-card,.content-group) { min-width: 0; }
+    .app-panel-page :is(h2,h3,p,li,span) { overflow-wrap: break-word; }
+    .app-panel-page-projects .project-card h3 { overflow-wrap: anywhere; }
+
+    /* 모든 카드: 마우스 오버 시 가볍게 떠오르는 공통 인터랙션 */
+    .yevtam-inspired :is(.skill-card,.project-card,.edu-card,.academic-card,.activity-card,.modal-section) {
+      transition: transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s ease, background-color .28s ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      body.yevtam-inspired :is(.skill-card,.project-card,.edu-card,.academic-card,.activity-card,.modal-section):hover {
+        transform: translateY(-3px) !important;
+        box-shadow: 0 8px 18px rgba(24,29,33,.07) !important;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .app-panel-page-language > .container { grid-template-columns: 1fr; gap: 34px; }
+      .app-panel-page-language .section-head { grid-column: auto; }
+      .app-panel-page-language .academic-card { grid-template-columns: 1fr auto; gap: 5px 12px; }
+      .app-panel-page-language .academic-period { grid-column: 1 / -1; grid-row: auto; margin-top: 0; }
+      .app-panel-page-language .academic-card h3 { grid-column: 1; grid-row: auto; }
+      .app-panel-page-language .academic-card p { grid-column: 2; grid-row: auto; text-align: right; }
+      .yevtam-inspired .profile-focus { font-size: clamp(21px,6.2vw,28px); }
+      .yevtam-inspired .profile-grid { transform: translateY(-12px); }
+      .yevtam-inspired .skill-grid { grid-template-columns: 1fr; }
+      .yevtam-inspired .skill-card,
+      .yevtam-inspired .skill-card:nth-child(n) { min-height: 250px; }
+      .app-panel-page-projects .project-grid { grid-template-columns: 1fr; }
+      .app-panel-page-projects .project-card,
+      .app-panel-page-projects .project-card:nth-child(even) { display: flex; min-height: 0; margin-top: 0; padding: 24px; }
+      .app-panel-page-projects .project-grid { gap: 28px; }
+      .app-panel-page-projects .project-card h3 { position: static; width: auto; text-align: left; font-size: clamp(22px,7vw,29px); }
+      .app-panel-page-projects .project-scheme-preview { order: 4; min-height: 280px; }
+      .app-panel-page-activities-all .plain-list { grid-template-columns: 1fr; }
+      .app-panel-page-awards .timeline { grid-template-columns: 1fr; }
+      .app-panel-page-awards .timeline .plain-list li { white-space: normal; }
+      .app-panel-content { padding-top: 86px; }
+      .app-panel-page-activities-all .edu-top { grid-template-columns: 1fr; }
+      .app-panel-page-activities-all .edu-meta { min-width: 0; text-align: left; }
+    }
+    @media (max-width: 520px) {
+      .app-panel-page-language .academic-grid { padding-left: 17px; }
+      .app-panel-page-language .academic-card { grid-template-columns: 1fr; gap: 4px; }
+      .app-panel-page-language .academic-period,
+      .app-panel-page-language .academic-card h3,
+      .app-panel-page-language .academic-card p { grid-column: 1; grid-row: auto; text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .app-panel-page-activities-all .activity-scroll-reveal {
+        opacity: 1 !important; transform: none !important; transition: none !important;
+      }
+    }
+    @media (min-width: 761px) and (max-width: 1020px) {
+      .app-panel-page-language > .container { grid-template-columns: 1fr; gap: 38px; }
+      .app-panel-page-language .section-head { grid-column: auto; }
+      .yevtam-inspired .skill-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+      .app-panel-page-projects .project-card,
+      .app-panel-page-projects .project-card:nth-child(even) { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap-inline: 28px; }
+      .app-panel-page-projects .project-card h3 { font-size: clamp(22px,3vw,29px); }
+    }
+</style>
+</head>
+<body class="goetz-inspired yevtam-inspired">
+  <div class="scene-rail" aria-hidden="true">Park Joonseo · R&amp;D Portfolio</div>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- 상단 고정 내비게이션 -->
+  <header class="site-header">
+    <nav class="container nav-wrap" aria-label="주요 메뉴">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#profile" aria-label="홈"><img class="dock-home-image" src="researcher-apple-straight-hair.png" alt=""><span class="dock-label">홈</span></a></li>
+        <li><a href="#language-panel" data-page-panel="language" aria-label="기본정보"><span class="dock-icon dock-emoji">🎓</span><span class="dock-label">기본정보</span></a></li>
+        <li><a href="#projects-panel" data-page-panel="projects" aria-label="논문"><span class="dock-icon dock-emoji">📄</span><span class="dock-label">논문</span></a></li>
+        <li><a href="#awards-panel" data-page-panel="awards" aria-label="수상"><span class="dock-icon dock-emoji">🏆</span><span class="dock-label">수상</span></a></li>
+        <li><a href="#activity-panel" data-page-panel="activities-all" aria-label="활동내역"><span class="dock-icon">✎</span><span class="dock-label">활동내역</span></a></li>
+        <li><a href="master-portfolio.pdf" download="Park_Joonseo_Master_Portfolio.pdf" aria-label="석사 포트폴리오 다운로드"><span class="dock-icon dock-emoji">📥</span><span class="dock-label">포트폴리오</span></a></li>
+        <li><a href="#contact-panel" data-page-panel="contact" aria-label="연락처"><span class="dock-icon">✉</span><span class="dock-label">연락처</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="app-panel" id="app-panel" aria-hidden="true" aria-live="polite">
+    <button class="app-back" id="app-back" type="button" aria-label="홈으로 돌아가기">‹&nbsp; Back</button>
+    <div class="app-panel-scroll" id="app-panel-scroll">
+      <div class="app-panel-content" id="app-panel-content"></div>
+    </div>
+  </section>
+
+  <main id="main">
+    <!-- 프로필 -->
+    <section class="profile" id="profile" aria-labelledby="profile-title">
+      <span class="kinetic-word" aria-hidden="true">BIOMATERIALS</span>
+      <div class="container profile-grid">
+        <div class="profile-hero reveal">
+          <div class="profile-content">
+            <span class="eyebrow">R&amp;D Portfolio</span>
+            <h1 id="profile-title">박준서</h1>
+            <div class="profile-copy">
+              <p class="profile-focus">원인을 끝까지 탐구하는 생체재료 연구자</p>
+              <div class="profile-intro">
+                <p>석사과정에서 [항염증 하이드로겔 기반 상처 치료 소재]를 연구하며,<br>제형 설계와 물성평가부터 세포·동물실험을 통한 생물학적 효능평가까지 수행했습니다.</p>
+                <p>한번 맡은 일은 끝까지 이어가는 장점을 가지고 있습니다.<br>대학 재학 중 같은 학원에서 4년간 근무했으며, 논문스터디도 4년간 운영한 경험이 있습니다.</p>
+              </div>
+            </div>
+            <div class="keywords profile-keywords" aria-label="핵심 연구 키워드">
+              <span class="tag">Biomaterials</span><span class="tag">Hydrogel</span>
+              <span class="tag">Hyaluronic Acid</span><span class="tag">Anti-inflammation</span><span class="tag">Cell-based Assay</span><span class="tag">Histological Analysis</span>
+            </div>
+          </div>
+          <div class="profile-visual" aria-hidden="true">
+            <span class="visual-axis visual-axis-x"></span>
+            <span class="visual-axis visual-axis-y"></span>
+            <span class="visual-caption">Research / 2026</span>
+            <span class="visual-label visual-label-one">Biomaterials</span>
+            <span class="visual-label visual-label-two">Hydrogel · R&amp;D</span>
+            <span class="visual-number">01—06 / PORTFOLIO</span>
+            <div class="profile-photo-wrap">
+              <img class="profile-photo" src="profile.jpg" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 기술 역량 -->
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Capabilities</span><div class="section-title-row"><h2 id="skills-title">연구 역량</h2><span class="section-icon" aria-hidden="true">🔬</span></div></div>
+        </div>
+        <div class="skill-grid">
+          <article class="skill-card reveal">
+            <span class="skill-index">01</span>
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <ellipse cx="20" cy="27" rx="13" ry="6" fill="#BFDBFE" stroke="#111" stroke-width="1.6"/>
+                <path d="M7 27v4c0 3.3 5.8 6 13 6s13-2.7 13-6v-4" fill="#DBEAFE" stroke="#111" stroke-width="1.6"/>
+                <path d="M20 3c4 5.2 6 8.5 6 11a6 6 0 1 1-12 0c0-2.5 2-5.8 6-11Z" fill="#60A5FA" stroke="#111" stroke-width="1.6"/>
+                <path d="M17.4 14.5c.4 1.5 1.4 2.3 3 2.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3>Mechanical Characterization</h3><ul class="plain-list"><li>UTM</li><li>Rheometer</li></ul>
+          </article>
+          <article class="skill-card reveal">
+            <span class="skill-index">02</span>
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <path d="M7 5v29M33 5v29M6 34h28" stroke="#111" stroke-width="1.8" stroke-linecap="round"/>
+                <rect x="14" y="3" width="12" height="7" rx="2" fill="#E2E8F0" stroke="#111" stroke-width="1.5"/>
+                <path d="M18 10h4v8l-2 4-2-4v-8Z" fill="#93C5FD" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M20 22v3" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M11 29h18M13 26h14M15 23h10" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M10 7h4M26 7h4" stroke="#111" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3>3D Bioprinting</h3><ul class="plain-list"><li>Extrusion-based 3D Printing</li></ul>
+          </article>
+          <article class="skill-card reveal"><span class="skill-index">03</span><span class="skill-icon" aria-hidden="true">🧫</span><h3>Cell-based Assay</h3><ul class="plain-list"><li>Cell Culture</li><li>ELISA</li><li>RT-qPCR</li></ul></article>
+          <article class="skill-card reveal"><span class="skill-index">04</span><span class="skill-icon" aria-hidden="true">🐭</span><h3>In Vivo Evaluation</h3><ul class="plain-list"><li>Histological Analysis</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 대표 프로젝트: JavaScript 데이터로 카드 생성 -->
+    <section class="section-soft" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Research Papers</span><div class="section-title-row"><h2 id="projects-title">논문</h2><span class="section-icon" aria-hidden="true">🧪</span></div></div>
+        </div>
+        <div class="paper-scroll-cue" aria-hidden="true">Drag or scroll</div>
+        <div class="project-grid" id="project-grid"></div>
+      </div>
+    </section>
+
+    <!-- 교육 -->
+    <section id="education" aria-labelledby="education-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Training</span><div class="section-title-row"><h2 id="education-title">교육</h2><span class="section-icon" aria-hidden="true">📚</span></div></div>
+        </div>
+        <div class="timeline">
+          <article class="edu-card reveal"><div class="edu-top"><div><h3>AI 활용 실무 교육</h3><p class="institution">한국여성과학기술인육성재단(WISET)</p></div><div class="edu-meta">2026.07 ~ 2026.08<br><span class="edu-hours">120시간</span></div></div><ul class="plain-list"><li>생성형 AI 활용</li><li>Python 기반 데이터 분석 및 시각화</li><li>업무 자동화 실습</li></ul></article>
+          <article class="edu-card reveal"><div class="edu-top"><div><h3>GMP 실무자 양성과정</h3><p class="institution">한국산업기술시험원(KTL)</p></div><div class="edu-meta">2026.06 ~ 2026.07<br><span class="edu-hours">160시간</span></div></div><ul class="plain-list"><li>GMP 및 Data Integrity</li><li>공정·시험법 밸리데이션</li><li>안정성시험 이론 교육</li><li>HPLC 분석 실습</li></ul></article>
+          <article class="edu-card reveal"><div class="edu-top"><div><h3>K-NIBRT 온라인 교육</h3><p class="institution">연세대학교 K-NIBRT</p></div><div class="edu-meta">2026.05<br><span class="edu-hours">60시간</span></div></div><ul class="plain-list"><li>바이오의약품 개발 전주기 이해</li><li>항체의약품 배양 및 정제 공정</li><li>의약품 규제 및 품질관리 체계 학습</li></ul></article>
+          <article class="edu-card reveal"><div class="edu-top"><div><h3>제약바이오산업 연구개발 직무과정 교육</h3><p class="institution">한국보건복지인재원</p></div><div class="edu-meta">2025.06<br><span class="edu-hours">40시간</span></div></div><ul class="plain-list"><li>의약품 연구개발 프로세스 및 신약개발 단계 이해</li><li>의약품 제형개발, 품질관리 및 시험법 개발 기초 학습</li><li>비임상·임상시험 개발 절차와 의약품 인허가 제도 이해</li><li>제약바이오 산업 연구개발 및 특허 전략 학습</li></ul></article>
+          <article class="edu-card reveal"><div class="edu-top"><div><h3>GC-QQQ 질량분석 아카데미</h3><p class="institution">한국 에질런트</p></div><div class="edu-meta">2024.07<br><span class="edu-hours">16시간</span></div></div><ul class="plain-list"><li>GC-QQQ 질량분석 원리 이해</li><li>정성·정량 분석 기법 교육</li><li>장비 운용 실습</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 학내외활동 -->
+    <section class="section-soft" id="activities" aria-labelledby="activities-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Activities & Training</span><div class="section-title-row"><h2 id="activities-title">활동내역</h2><span class="section-icon" aria-hidden="true">✏️</span></div></div>
+        </div>
+        <div class="timeline">
+          <article class="edu-card activity-card reveal">
+            <div class="edu-top"><div><h3>ESB</h3><p class="institution">2025 European Social Biomaterial 학회(이탈리아)</p></div><div class="edu-meta">2025.09</div></div>
+            <ul class="plain-list"><li>포스터 발표</li></ul>
+          </article>
+          <article class="edu-card activity-card reveal">
+            <div class="edu-top"><div><h3>한국고분자학회</h3><p class="institution">2024 한국고분자학회 추계학술대회</p></div><div class="edu-meta">2024.10</div></div>
+            <ul class="plain-list"><li>포스터 발표</li></ul>
+          </article>
+          <article class="edu-card activity-card reveal">
+            <div class="edu-top"><div><h3>논문스터디</h3><p class="institution">논문 발표 스터디 · 스터디장</p></div><div class="edu-meta">2021.07 ~ 2024.04</div></div>
+            <ul class="plain-list"><li>참여자별 관심 분야에 맞춘 논문 발표 기획</li><li>발표 일정 및 주제 조율</li><li>토론 진행 총괄</li></ul>
+          </article>
+          <article class="edu-card activity-card reveal">
+            <div class="edu-top"><div><h3>STUDIO</h3><p class="institution">세종대학교 바이오융합공학과 학술동아리</p></div><div class="edu-meta">2022.03 ~ 2022.12</div></div>
+            <ul class="plain-list"><li>논문 읽기 및 토론</li><li>세미나 참석을 통해 다양한 연구 방향을 심층적으로 접함</li></ul>
+          </article>
+          <article class="edu-card activity-card reveal">
+            <div class="edu-top"><div><h3>성남시 청소년수련관</h3><p class="institution">초등학생 대상 프로그램 봉사활동 · 31시간</p></div><div class="edu-meta">2021.07 ~ 2021.09</div></div>
+            <ul class="plain-list"><li>프로그램 수업 보조</li><li>학습 멘토링 수행</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 수상내역 -->
+    <section id="awards" aria-labelledby="awards-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Awards</span><div class="section-title-row"><h2 id="awards-title">수상내역</h2><span class="section-icon" aria-hidden="true">🏆</span></div></div>
+        </div>
+        <div class="timeline">
+          <article class="edu-card activity-card reveal">
+            <div class="edu-top">
+              <div><h3>IC-PBL+ Graduate Championship 장려상</h3><p class="institution">한양대학교</p></div>
+              <div class="edu-meta">2024.08</div>
+            </div>
+            <ul class="plain-list"><li>제1형 당뇨병 치료를 위한 조직공학적 해결 방안을 주제로 세포·조직공학적 접근을 접목한 대안 제시</li></ul>
+          </article>
+          <article class="edu-card activity-card reveal">
+            <div class="edu-top">
+              <div><h3>바이오융합공학과 학술제 우수상</h3><p class="institution">세종대학교</p></div>
+              <div class="edu-meta">2022.09</div>
+            </div>
+            <ul class="plain-list"><li>해양 유래 자외선 차단 물질 shinorine을 활용한 친환경 선크림 개발 아이디어를 제안</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 어학 -->
+    <section class="section-soft" id="language" aria-labelledby="language-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Language & Education</span><div class="section-title-row"><h2 id="language-title">기본정보</h2><span class="section-icon" aria-hidden="true">💬</span></div></div>
+        </div>
+        <div class="academic-grid">
+          <article class="academic-card reveal"><span class="academic-period">2026.05 취득</span><h3>TOEIC</h3><p>905</p></article>
+          <article class="academic-card reveal"><span class="academic-period">2025.08 취득</span><h3>OPIc</h3><p>IH</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 학력 -->
+    <section id="academic" aria-labelledby="academic-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Academic Background</span><div class="section-title-row"><h2 id="academic-title">학력</h2><span class="section-icon" aria-hidden="true">🎓</span></div></div>
+        </div>
+        <div class="academic-grid">
+          <article class="academic-card reveal"><span class="academic-period">2024.03 — 2026.02</span><h3>한양대학교</h3><p>생명공학과 석사</p></article>
+          <article class="academic-card reveal"><span class="academic-period">2019.03 — 2024.02</span><h3>세종대학교</h3><p>바이오융합공학과 학사</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 연락처 -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div>
+            <span class="eyebrow">Contact</span>
+            <div class="section-title-row"><h2 id="contact-title">연락처</h2></div>
+            <p class="contact-copy">이메일 또는 전화로 연락해 주세요.</p>
+            <div class="contact-details">
+              <div class="contact-item"><span>이메일</span><a href="mailto:joonseo0301@naver.com">joonseo0301@naver.com</a></div>
+              <div class="contact-item"><span>전화</span><a href="tel:01043206778">010-4320-6778</a></div>
+            </div>
+            <div class="actions">
+              <a class="button button-primary" href="mailto:joonseo0301@naver.com">이메일 보내기</a>
+              <a class="button" href="tel:01043206778">전화 문의</a>
+            </div>
+          </div>
+          <div class="contact-name" aria-label="박준서 Park Joonseo"><strong>박준서</strong><span>Park Joonseo</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-wrap"><span>박준서 · Park Joonseo</span><span>R&amp;D Portfolio</span></div></footer>
+
+  <!-- 프로젝트 상세 모달 -->
+  <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div><div class="modal-kicker" id="modal-kicker"></div><h2 id="modal-title"></h2></div>
+        <button class="modal-close" type="button" aria-label="프로젝트 상세 닫기">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    // 프로젝트 데이터: 카드와 모달 콘텐츠를 한 곳에서 관리
+    const projects = [
+      {
+        number: "01. 석사 학위 논문",
+        title: "Anti-inflammatory Hydrogel for Wound Healing",
+        type: "",
+        description: "히알루론산 기반 이중 네트워크 하이드로겔을 설계하여 기계적 안정성과 항염 기능을 동시에 구현하고, 세포 및 동물실험을 통해 상처 치료 효과를 평가한 연구",
+        scheme: "project-01-scheme.png",
+        schemeAlt: "항염증 이중 네트워크 하이드로겔의 상처 회복 과정을 나타낸 석사학위논문 원본 scheme",
+        achievements: ["기계적 강도와 신축성의 상충 관계 개선", "대식세포의 항염 반응 유도", "혈관 생성 및 조직 재생 촉진"],
+        keywords: ["Hydrogel", "Hyaluronic Acid", "Anti-inflammation", "Cell-based Assay", "Wound Healing"],
+        overview: "산화 히알루론산과 hydrazide가 도입된 히알루론산의 공유결합 네트워크에 알지네이트와 스트론튬 이온의 이온가교 네트워크를 추가한 이중 네트워크 하이드로겔 개발",
+        work: ["히알루론산 기반 고분자 합성", "하이드로겔 조성과 가교 조건 설계", "UTM 및 Rheometer 기반 물성 평가", "Self-healing 및 3D 프린팅 적합성 평가", "RAW264.7 및 HaCaT 세포실험", "RT-qPCR 및 ELISA 기반 항염증 효능평가", "마우스 전층 피부결손 모델 조직학적 분석"],
+        results: ["단일 네트워크 대비 신축성 약 1.5배 향상", "기계적 강도 약 2배 증가", "파단에너지 약 4배 증가", "염증성 cytokine 발현 억제", "M2 macrophage polarization 유도", "혈관 생성과 재상피화 촉진"],
+        techniques: ["고분자 합성", "UTM", "Rheometer", "3D Printing", "Cell Culture", "RT-qPCR", "ELISA", "Histological Analysis"],
+        paper: null
+      },
+      {
+        number: "02. SCIE 논문 (공동저자 참여)",
+        title: "Self-healing Hydrogel for 3D Bioprinting",
+        type: "",
+        description: "가수분해 안정성과 자가치유 특성을 향상시킨 히알루론산 기반 바이오잉크를 개발하고, 조직공학용 3D 바이오프린팅 소재로의 적용 가능성을 평가한 공동 연구",
+        scheme: "project-02-scheme.png",
+        schemeAlt: "자가치유 하이드로겔의 가수분해 안정성과 3D 바이오프린팅 과정을 나타낸 논문 원본 scheme",
+        achievements: ["가수분해 안정성 향상", "Self-healing 및 3D 바이오프린팅 적합성 확보", "연골·골 조직공학용 바이오잉크 플랫폼 제시"],
+        keywords: ["Hyaluronic Acid", "Self-healing", "Hydrolytic Stability", "3D Bioprinting", "Biomaterials"],
+        overview: "기존 hydrazone 결합의 가수분해 문제를 개선하기 위해 가수분해 안정성이 높은 acylhydrazone 결합을 형성하고, 추가 가교제를 도입하여 자가치유 특성을 확보한 히알루론산 기반 바이오잉크 개발",
+        work: ["히알루론산 기반 하이드로겔 제조", "Rheological characterization", "Self-healing 특성 평가", "가수분해 안정성 평가", "압출 기반 3D 바이오프린팅", "세포 생존율 및 분화 관련 분석", "연구 데이터 정리 및 논문 작성 참여"],
+        results: ["기존 히알루론산 하이드로겔 대비 가수분해 안정성 향상", "반복적인 구조 회복이 가능한 Self-healing 특성 확보", "압출 기반 3D 바이오프린팅 적합성 확인", "연골 및 골 분화 관련 유전자 발현 증가"],
+        techniques: ["Rheometer", "Self-healing Evaluation", "Hydrolytic Stability", "Extrusion-based 3D Printing", "Cell-based Assay"],
+        paper: { role: "공동저자(4저자)", journal: "International Journal of Bioprinting", index: "SCIE", date: "2025.10", doi: "10.36922/IJB025370372" }
+      },
+      {
+        number: "03. SCIE 논문 (공동저자 참여)",
+        title: "Stretchable & Adhesive Wound Patch",
+        type: "",
+        description: "신축성, 조직 접착성 및 항산화 기능을 갖는 하이드로겔 상처 패치를 개발하고, 조직 재생 효과를 평가한 공동 연구",
+        scheme: "project-03-scheme.png",
+        schemeAlt: "하이드로겔 형성, 3D 프린팅, 코팅 및 상처 모델 적용을 나타낸 논문 원본 scheme",
+        achievements: ["신축성 및 조직 접착성 향상", "항산화·지혈 기능 구현", "조직 재생을 위한 기능성 상처 드레싱 플랫폼 제시"],
+        keywords: ["Hydrogel", "Double Network", "Tissue Adhesion", "Antioxidant", "Histological Analysis"],
+        overview: "히알루론산과 젤라틴의 이중 네트워크 구조를 형성하고, gallic acid를 도입하여 조직 접착성, 항산화 및 지혈 기능을 구현한 3D 프린팅 상처 패치 개발",
+        work: ["히알루론산·젤라틴 기반 하이드로겔 제조", "기계적 물성과 신축성 평가", "Self-healing 및 3D 프린팅 적합성 평가", "조직 접착성과 항산화 기능 평가", "혈액응고 및 항균 활성 평가", "세포 생존율 평가", "랫드 전층 피부결손 모델 조직학적 분석", "연구 데이터 정리 및 논문 작성 참여"],
+        results: ["높은 신장률과 Self-healing 특성 확보", "조직 접착성 및 항산화 기능 구현", "혈액응고 촉진 및 항균 활성 확인", "콜라겐 침착과 신혈관 형성 증가", "조직 재생 촉진 확인"],
+        techniques: ["Hydrogel Formulation", "Mechanical Characterization", "3D Printing", "Tissue Adhesion", "Cell-based Assay", "Histological Analysis"],
+        paper: { role: "공동저자(4저자)", journal: "International Journal of Biological Macromolecules", index: "SCIE", date: "2026.01", doi: "10.1016/j.ijbiomac.2026.150392" }
+      }
+    ];
+
+    const projectGrid = document.getElementById("project-grid");
+    const modal = document.getElementById("project-modal");
+    const modalBody = document.getElementById("modal-body");
+    const modalTitle = document.getElementById("modal-title");
+    const modalKicker = document.getElementById("modal-kicker");
+    const modalClose = modal.querySelector(".modal-close");
+    const appPanel = document.getElementById("app-panel");
+    const appPanelScroll = document.getElementById("app-panel-scroll");
+    const appPanelContent = document.getElementById("app-panel-content");
+    const appBack = document.getElementById("app-back");
+    let lastFocusedElement = null;
+    let panelTransitionTimer = null;
+    let activityRevealObserver = null;
+    const panelThemes = {
+      language: "#dfe9e4",
+      projects: "#e3e7e9",
+      awards: "#eee3c9",
+      "activities-all": "#e1e1de",
+      contact: "#dceaf0",
+      profile: "#efefed"
+    };
+    const panelAccentThemes = {
+      language: "#bfd3c9",
+      projects: "#c5d0d5",
+      awards: "#dbc493",
+      "activities-all": "#c5c6c1",
+      contact: "#b8d4df",
+      profile: "#d3d3cf"
+    };
+
+    const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+    })[char]);
+    const listHTML = (items) => `<ul>${items.map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ul>`;
+    const modalSection = (title, content) => `<section class="modal-section"><h3>${escapeHTML(title)}</h3>${content}</section>`;
+
+    function renderProjects() {
+      if (!projectGrid) return;
+      projectGrid.innerHTML = projects.map((project, index) => `
+        <article class="project-card reveal">
+          <div class="project-number"><span>${escapeHTML(project.number)}</span><span class="project-type">${escapeHTML(project.type)}</span></div>
+          <h3>${escapeHTML(project.title)}</h3>
+          <ul class="project-teaser project-teaser-list">${project.achievements.slice(0, 3).map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+          <button class="button project-detail" type="button" data-project="${index}" aria-label="${escapeHTML(project.title)} 상세 보기">상세 보기</button>
+          <figure class="project-scheme-preview"><img src="${escapeHTML(project.scheme)}" alt="${escapeHTML(project.schemeAlt)}"></figure>
+        </article>
+      `).join("");
+    }
+
+    function enableProjectDrag() {
+      if (!projectGrid) return;
+      let dragging = false;
+      let startX = 0;
+      let startScroll = 0;
+      projectGrid.addEventListener("pointerdown", event => {
+        if (event.target.closest("button, a")) return;
+        dragging = true;
+        startX = event.clientX;
+        startScroll = projectGrid.scrollLeft;
+        projectGrid.classList.add("is-dragging");
+        projectGrid.setPointerCapture(event.pointerId);
+      });
+      projectGrid.addEventListener("pointermove", event => {
+        if (!dragging) return;
+        projectGrid.scrollLeft = startScroll - (event.clientX - startX);
+      });
+      const stopDragging = event => {
+        if (!dragging) return;
+        dragging = false;
+        projectGrid.classList.remove("is-dragging");
+        if (projectGrid.hasPointerCapture?.(event.pointerId)) projectGrid.releasePointerCapture(event.pointerId);
+      };
+      projectGrid.addEventListener("pointerup", stopDragging);
+      projectGrid.addEventListener("pointercancel", stopDragging);
+      const projectsSection = document.getElementById("projects");
+      projectsSection?.addEventListener("wheel", event => {
+        if (modal?.open || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+        const maxScroll = projectGrid.scrollWidth - projectGrid.clientWidth;
+        if (maxScroll <= 0) return;
+        const movingForward = event.deltaY > 0;
+        const atStart = projectGrid.scrollLeft <= 2;
+        const atEnd = projectGrid.scrollLeft >= maxScroll - 2;
+        if ((movingForward && atEnd) || (!movingForward && atStart)) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        const unit = event.deltaMode === 1 ? 34 : event.deltaMode === 2 ? window.innerHeight : 1;
+        const horizontalDelta = event.deltaY * unit * 4.2;
+        projectGrid.scrollLeft = Math.max(0, Math.min(maxScroll, projectGrid.scrollLeft + horizontalDelta));
+      }, { passive: false, capture: true });
+    }
+
+    function createContentGroup(title, timeline, panelKey) {
+      const group = document.createElement("div");
+      group.className = "content-group";
+      group.dataset.panelKey = panelKey;
+      const header = document.createElement("div");
+      header.className = "content-group-header";
+      const heading = document.createElement("h3");
+      heading.className = "content-group-title";
+      heading.textContent = title;
+      const toggle = document.createElement("button");
+      toggle.className = "group-toggle";
+      toggle.type = "button";
+      toggle.dataset.groupToggle = "";
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-label", `${title} 내역 접기`);
+      toggle.textContent = "−";
+      timeline.classList.remove("swipe-row");
+      header.append(heading, toggle);
+      group.append(header, timeline);
+      return group;
+    }
+
+    function organizePortfolio() {
+      const main = document.getElementById("main");
+      const profile = document.getElementById("profile");
+      const papers = document.getElementById("projects");
+      const skills = document.getElementById("skills");
+      const awards = document.getElementById("awards");
+      const activities = document.getElementById("activities");
+      const education = document.getElementById("education");
+      const language = document.getElementById("language");
+      const academic = document.getElementById("academic");
+      const contact = document.getElementById("contact");
+
+      const activitiesContainer = activities?.querySelector(".container");
+      const activitiesTimeline = activities?.querySelector(".timeline");
+      const educationTimeline = education?.querySelector(".timeline");
+      if (activitiesContainer && activitiesTimeline && educationTimeline) {
+        const sortTimelineNewestFirst = timeline => {
+          const entries = [...timeline.children];
+          const dateValue = entry => {
+            const text = entry.querySelector(".edu-meta")?.textContent || "";
+            const dates = [...text.matchAll(/(20\d{2})\.(\d{2})/g)];
+            if (!dates.length) return 0;
+            return Math.max(...dates.map(match => Number(match[1]) * 100 + Number(match[2])));
+          };
+          entries.sort((a, b) => dateValue(b) - dateValue(a)).forEach(entry => timeline.append(entry));
+        };
+        sortTimelineNewestFirst(activitiesTimeline);
+        sortTimelineNewestFirst(educationTimeline);
+        activitiesContainer.append(
+          createContentGroup("학내외활동", activitiesTimeline, "activities"),
+          createContentGroup("교육", educationTimeline, "education")
+        );
+        education.remove();
+        activities.hidden = true;
+      }
+
+      const languageContainer = language?.querySelector(".container");
+      const languageGrid = language?.querySelector(".academic-grid");
+      const academicGrid = academic?.querySelector(".academic-grid");
+      if (languageContainer && languageGrid && academicGrid) {
+        const languageGroup = document.createElement("div");
+        languageGroup.className = "content-group language-group";
+        languageGroup.innerHTML = '<h3 class="content-group-title">어학</h3>';
+        languageGroup.append(languageGrid);
+        const academicGroup = document.createElement("div");
+        academicGroup.className = "content-group academic-group";
+        academicGroup.innerHTML = '<h3 class="content-group-title">학력</h3>';
+        academicGroup.append(academicGrid);
+        languageContainer.append(academicGroup, languageGroup);
+        language.classList.add("compact-info");
+        academic.remove();
+      }
+
+      [papers, language].forEach(section => section?.classList.add("section-soft"));
+      awards?.classList.remove("section-soft");
+      [skills, activities, contact].forEach(section => section?.classList.remove("section-soft"));
+      [awards, language, contact].forEach(section => { if (section) section.hidden = true; });
+      [profile, skills, papers].forEach(section => {
+        if (section) main.append(section);
+      });
+    }
+
+    function openModal(index, trigger) {
+      const project = projects[index];
+      if (!project || !modal || !modalBody) return;
+      lastFocusedElement = trigger || document.activeElement;
+      modal.classList.remove("info-mode");
+      modalKicker.textContent = project.number;
+      modalTitle.textContent = project.title;
+
+      const paperHTML = project.paper
+        ? `<dl class="paper-info"><dt>저자 구분</dt><dd>${escapeHTML(project.paper.role)}</dd><dt>저널</dt><dd>${escapeHTML(project.paper.journal)}</dd><dt>등재 구분</dt><dd>${escapeHTML(project.paper.index)}</dd><dt>게재 시점</dt><dd>${escapeHTML(project.paper.date)}</dd><dt>DOI</dt><dd><a href="https://doi.org/${escapeHTML(project.paper.doi)}" target="_blank" rel="noopener noreferrer">${escapeHTML(project.paper.doi)}</a></dd></dl>`
+        : "<p>해당 없음</p>";
+
+      modalBody.innerHTML =
+        `<figure class="modal-scheme${index === 0 ? " modal-scheme--first" : ""}"><img src="${escapeHTML(project.scheme)}" alt="${escapeHTML(project.schemeAlt)}"></figure>` +
+        `<div class="modal-section-grid">` +
+          modalSection("연구 개요", `<p>${escapeHTML(project.overview)}</p>`) +
+          modalSection("연구 내용", `<p>${escapeHTML(project.description)}</p>`) +
+          modalSection("주요 수행", listHTML(project.work)) +
+          modalSection("주요 결과", listHTML(project.results)) +
+          modalSection("활용 기술", `<div class="keywords">${project.techniques.map(item => `<span class="tag">${escapeHTML(item)}</span>`).join("")}</div>`) +
+          modalSection("논문 정보", paperHTML) +
+        `</div>`;
+
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      modalClose.focus();
+    }
+
+    function openInfoPanel(panelKey, trigger) {
+      const source = document.querySelector(`[data-panel-key="${panelKey}"]`);
+      if (!source || !modal || !modalBody) return;
+      lastFocusedElement = trigger || document.activeElement;
+      modal.classList.add("info-mode");
+      modalKicker.textContent = "Portfolio Information";
+      modalTitle.textContent = panelKey === "education" ? "교육" : "학내외활동";
+      const copy = source.cloneNode(true);
+      copy.querySelectorAll(".reveal").forEach(element => element.classList.add("visible"));
+      modalBody.replaceChildren(copy);
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      modalClose.focus();
+    }
+
+    function getPanelSource(panelKey) {
+      if (panelKey === "activities-all") return document.getElementById("activities");
+      if (panelKey === "activities" || panelKey === "education") return document.querySelector(`[data-panel-key="${panelKey}"]`);
+      return document.getElementById(panelKey);
+    }
+
+    function getPanelOrigin(trigger) {
+      if (!trigger || !appPanel) return { x: 50, y: 100 };
+      const rect = trigger.getBoundingClientRect();
+      return {
+        x: ((rect.left + rect.width / 2) / window.innerWidth) * 100,
+        y: ((rect.top + rect.height / 2) / window.innerHeight) * 100
+      };
+    }
+
+    function animatePanelSequence(panel, panelKey) {
+      if (!panel || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      let items = [];
+      const head = panel.querySelector(".section-head");
+      if (head) items.push(head);
+      if (panelKey === "projects") items.push(...panel.querySelectorAll(".project-card"));
+      else if (panelKey === "activities-all") items.push(...panel.querySelectorAll(".content-group"));
+      else if (panelKey === "language") items.push(...panel.querySelectorAll(".content-group"));
+      else if (panelKey === "awards") items.push(...panel.querySelectorAll(".edu-card"));
+      else if (panelKey === "contact") items.push(...panel.querySelectorAll(".contact-panel"));
+      items = [...new Set(items)];
+      items.forEach((item, index) => {
+        item.getAnimations().forEach(animation => animation.cancel());
+        item.animate(
+          [
+            { opacity: 0, transform: "translateY(-24px)" },
+            { opacity: 1, transform: "translateY(0)" }
+          ],
+          {
+            duration: 560,
+            delay: index * 75,
+            easing: "cubic-bezier(.22,1,.36,1)",
+            fill: "both"
+          }
+        );
+      });
+    }
+
+    function playRevealCircle(trigger, color, onCovered, onDone) {
+      const rect = trigger ? trigger.getBoundingClientRect() : null;
+      const originX = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+      const originY = rect ? rect.top + rect.height / 2 : window.innerHeight;
+      const corners = [[0, 0], [window.innerWidth, 0], [0, window.innerHeight], [window.innerWidth, window.innerHeight]];
+      const maxDist = Math.max(...corners.map(([cx, cy]) => Math.hypot(cx - originX, cy - originY)));
+      const diameter = maxDist * 2 + 40;
+      const circle = document.createElement("div");
+      circle.className = "reveal-circle";
+      circle.style.left = `${originX}px`;
+      circle.style.top = `${originY}px`;
+      circle.style.width = `${diameter}px`;
+      circle.style.height = `${diameter}px`;
+      circle.style.backgroundColor = color;
+      document.body.appendChild(circle);
+      const growDuration = 620;
+      const swapAt = Math.round(growDuration * 0.62);
+      let swapped = false;
+      const doSwap = () => { if (swapped) return; swapped = true; onCovered?.(); };
+      const grow = circle.animate(
+        [
+          { transform: "translate(-50%, -50%) scale(0)" },
+          { transform: "translate(-50%, -50%) scale(1)" }
+        ],
+        { duration: growDuration, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" }
+      );
+      window.setTimeout(doSwap, swapAt);
+      grow.onfinish = () => {
+        doSwap();
+        const shrink = circle.animate(
+          [{ opacity: 1 }, { opacity: 0 }],
+          { duration: 460, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" }
+        );
+        shrink.onfinish = () => { circle.remove(); onDone?.(); };
+      };
+    }
+
+    function animateContentReveal(trigger, theme) {
+      const { x, y } = getPanelOrigin(trigger);
+      const accent = panelAccentThemes[appPanel.dataset.currentPanel] || theme;
+      appPanelContent.getAnimations().forEach(a => a.cancel());
+      appPanel.style.backgroundColor = accent;
+      appPanelContent.style.clipPath = `circle(0% at ${x}% ${y}%)`;
+      const anim = appPanelContent.animate(
+        [
+          { clipPath: `circle(0% at ${x}% ${y}%)` },
+          { clipPath: `circle(150% at ${x}% ${y}%)` }
+        ],
+        { duration: 850, easing: "cubic-bezier(.76,0,.24,1)", fill: "forwards" }
+      );
+      anim.onfinish = () => {
+        appPanelContent.style.clipPath = "none";
+        appPanel.style.backgroundColor = theme;
+        appBack?.focus({ preventScroll: true });
+      };
+    }
+
+    function animatePanelOpen(trigger, theme) {
+      const { x, y } = getPanelOrigin(trigger);
+      const accent = panelAccentThemes[appPanel.dataset.currentPanel] || theme;
+      appPanel.getAnimations().forEach(a => a.cancel());
+      appPanel.classList.remove("settled");
+      appPanel.style.backgroundColor = accent;
+      appPanel.style.clipPath = `circle(0% at ${x}% ${y}%)`;
+      const anim = appPanel.animate(
+        [
+          { clipPath: `circle(0% at ${x}% ${y}%)` },
+          { clipPath: `circle(150% at ${x}% ${y}%)` }
+        ],
+        { duration: 850, easing: "cubic-bezier(.76,0,.24,1)", fill: "forwards" }
+      );
+      anim.onfinish = () => {
+        appPanel.style.clipPath = "none";
+        appPanel.style.backgroundColor = theme;
+        appPanel.classList.add("settled");
+        appBack?.focus({ preventScroll: true });
+      };
+    }
+
+    let panelWaveElement = null;
+    function playPanelWave(trigger, color) {
+      panelWaveElement?.remove();
+      const { x, y } = getPanelOrigin(trigger);
+      const wave = document.createElement("div");
+      wave.className = "panel-transition-wave";
+      wave.style.backgroundColor = color;
+      appPanel.append(wave);
+      panelWaveElement = wave;
+      const anim = wave.animate(
+        [
+          { clipPath: `circle(0% at ${x}% ${y}%)` },
+          { clipPath: `circle(150% at ${x}% ${y}%)` }
+        ],
+        { duration: 850, easing: "cubic-bezier(.76,0,.24,1)", fill: "forwards" }
+      );
+      const removeWave = () => { if (panelWaveElement === wave) panelWaveElement = null; wave.remove(); };
+      anim.onfinish = removeWave;
+      window.setTimeout(removeWave, 950);
+    }
+
+    function openAppPanel(panelKey, trigger) {
+      const source = getPanelSource(panelKey);
+      if (!source || !appPanel || !appPanelContent) return;
+      const copy = source.cloneNode(true);
+      copy.classList.add("app-panel-page", `app-panel-page-${panelKey}`);
+      copy.hidden = false;
+      copy.removeAttribute?.("hidden");
+      copy.removeAttribute?.("id");
+      copy.querySelectorAll?.("[id]").forEach(element => element.removeAttribute("id"));
+      copy.querySelectorAll?.(".reveal").forEach(element => element.classList.add("visible"));
+      const theme = panelThemes[panelKey] || "#e7e7e4";
+      const applyPanel = () => {
+        appPanelContent.replaceChildren(copy);
+        appPanel.dataset.currentPanel = panelKey;
+        appPanel.style.backgroundColor = theme;
+        appPanelScroll.scrollTop = 0;
+        activityRevealObserver?.disconnect();
+        activityRevealObserver = null;
+        if (panelKey === "activities-all") {
+          const cards = [...copy.querySelectorAll(".activity-card, .edu-card")];
+          cards.forEach((card, index) => {
+            card.classList.add("activity-scroll-reveal");
+            card.style.transitionDelay = `${Math.min(index, 6) * 65}ms`;
+          });
+          if ("IntersectionObserver" in window) {
+            activityRevealObserver = new IntersectionObserver(entries => {
+              entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("is-visible");
+                activityRevealObserver?.unobserve(entry.target);
+              });
+            }, { root: appPanelScroll, threshold: .12, rootMargin: "0px 0px -7% 0px" });
+            cards.forEach(card => activityRevealObserver.observe(card));
+          } else {
+            cards.forEach(card => card.classList.add("is-visible"));
+          }
+          window.setTimeout(() => {
+            cards.forEach((card, index) => {
+              card.style.transitionDelay = `${Math.min(index, 6) * 65}ms`;
+              card.classList.add("is-visible");
+              activityRevealObserver?.unobserve(card);
+            });
+          }, 90);
+        }
+        window.requestAnimationFrame(() => animatePanelSequence(copy, panelKey));
+      };
+      document.querySelectorAll(".nav-links a").forEach(link => link.classList.toggle("active", link === trigger));
+      window.clearTimeout(panelTransitionTimer);
+      if (appPanel.classList.contains("open")) {
+        appPanel.classList.remove("switching");
+        appPanel.style.backgroundColor = theme;
+        playRevealCircle(trigger, panelAccentThemes[panelKey] || theme, () => {
+          applyPanel();
+        }, () => { appBack?.focus({ preventScroll: true }); });
+      } else {
+        appPanel.classList.add("open");
+        appPanel.setAttribute("aria-hidden", "false");
+        document.body.classList.add("panel-open");
+        appPanel.style.backgroundColor = theme;
+        appPanel.style.clipPath = "none";
+        playRevealCircle(trigger, panelAccentThemes[panelKey] || theme, () => {
+          applyPanel();
+        }, () => { appBack?.focus({ preventScroll: true }); });
+      }
+    }
+
+    function closeAppPanel(targetId = "profile") {
+      if (!appPanel?.classList.contains("open")) return;
+      window.clearTimeout(panelTransitionTimer);
+      appPanel.classList.remove("switching");
+      panelTransitionTimer = window.setTimeout(() => {
+        appPanel.classList.add("instant-close");
+        appPanel.classList.remove("settled", "open", "switching");
+        appPanel.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("panel-open");
+        appPanelContent.replaceChildren();
+        document.getElementById(targetId)?.scrollIntoView({ behavior: "auto", block: "start" });
+        requestAnimationFrame(() => appPanel.classList.remove("instant-close"));
+      }, 180);
+    }
+
+    function closeModal() {
+      if (!modal.classList.contains("open")) return;
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") lastFocusedElement.focus();
+    }
+
+    organizePortfolio();
+    renderProjects();
+    projectGrid?.addEventListener("click", event => {
+      const button = event.target.closest(".project-detail");
+      if (button) openModal(Number(button.dataset.project), button);
+    });
+    modalClose?.addEventListener("click", closeModal);
+    appBack?.addEventListener("click", () => closeAppPanel("profile"));
+    appPanel?.addEventListener("click", event => {
+      const groupToggle = event.target.closest("[data-group-toggle]");
+      if (groupToggle) {
+        const group = groupToggle.closest(".content-group");
+        const willCollapse = !group.classList.contains("is-collapsed");
+        group.classList.toggle("is-collapsed", willCollapse);
+        if (!willCollapse) {
+          const cards = [...group.querySelectorAll(".activity-card, .edu-card")];
+          cards.forEach((card, index) => {
+            card.style.transitionDelay = `${Math.min(index, 6) * 65}ms`;
+            card.classList.remove("is-visible");
+          });
+          requestAnimationFrame(() => requestAnimationFrame(() => cards.forEach(card => card.classList.add("is-visible"))));
+        }
+        groupToggle.setAttribute("aria-expanded", String(!willCollapse));
+        groupToggle.setAttribute("aria-label", `${group.querySelector(".content-group-title")?.textContent || "내역"} ${willCollapse ? "펼치기" : "접기"}`);
+        groupToggle.textContent = willCollapse ? "+" : "−";
+        return;
+      }
+      const detailButton = event.target.closest(".project-detail");
+      if (detailButton) openModal(Number(detailButton.dataset.project), detailButton);
+    });
+    modal?.addEventListener("click", event => { if (event.target === modal) closeModal(); });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && appPanel?.classList.contains("open")) { closeAppPanel("profile"); return; }
+      if (!modal?.classList.contains("open")) return;
+      if (event.key === "Escape") closeModal();
+      if (event.key === "Tab") {
+        const focusable = [...modal.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])')].filter(el => !el.disabled);
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    });
+
+    // 모바일 메뉴
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navMenu = document.getElementById("nav-menu");
+    function closeMenu() {
+      menuToggle?.setAttribute("aria-expanded", "false");
+      menuToggle?.setAttribute("aria-label", "메뉴 열기");
+      navMenu?.classList.remove("open");
+    }
+    menuToggle?.addEventListener("click", () => {
+      const willOpen = menuToggle.getAttribute("aria-expanded") !== "true";
+      menuToggle.setAttribute("aria-expanded", String(willOpen));
+      menuToggle.setAttribute("aria-label", willOpen ? "메뉴 닫기" : "메뉴 열기");
+      navMenu?.classList.toggle("open", willOpen);
+    });
+    navMenu?.addEventListener("click", event => { if (event.target.closest("a")) closeMenu(); });
+    navMenu?.addEventListener("click", event => {
+      const panelLink = event.target.closest("[data-info-panel]");
+      if (!panelLink) return;
+      event.preventDefault();
+      openInfoPanel(panelLink.dataset.infoPanel, panelLink);
+    });
+    navMenu?.addEventListener("click", event => {
+      const link = event.target.closest("a");
+      if (!link) return;
+      const panelKey = link.dataset.pagePanel;
+      if (panelKey) {
+        event.preventDefault();
+        openAppPanel(panelKey, link);
+        return;
+      }
+      const targetId = link.getAttribute("href")?.slice(1);
+      if (appPanel?.classList.contains("open") && ["profile", "skills", "projects"].includes(targetId)) {
+        event.preventDefault();
+        closeAppPanel(targetId);
+      }
+    });
+    window.addEventListener("resize", () => { if (window.innerWidth > 760) closeMenu(); });
+
+    // 페이지 진행 상태를 보여주는 얇은 상단 라인
+    const scrollProgress = document.getElementById("scroll-progress");
+    const updateScrollProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
+      if (scrollProgress) scrollProgress.style.transform = `scaleX(${progress})`;
+    };
+    updateScrollProgress();
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    window.addEventListener("resize", updateScrollProgress);
+
+    // 현재 섹션 내비게이션 강조
+    const sectionLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+    const observedSections = sectionLinks.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+    if ("IntersectionObserver" in window) {
+      const navObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            sectionLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`));
+          }
+        });
+      }, { rootMargin: "-30% 0px -60% 0px" });
+      observedSections.forEach(section => navObserver.observe(section));
+    }
+
+    // Hero 아래 연구 역량·논문 전용 연속 등장 효과
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const homeShowcaseSections = [document.getElementById("skills"), document.getElementById("projects")].filter(Boolean);
+    homeShowcaseSections.forEach(section => {
+      const items = [section.querySelector(".section-head"), ...section.querySelectorAll(".skill-card, .project-card")].filter(Boolean);
+      items.forEach(item => {
+        item.classList.add("home-showcase-reveal");
+        item.classList.remove("visible");
+      });
+    });
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      const homeShowcaseObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const head = entry.target.querySelector(".section-head");
+          const cards = [...entry.target.querySelectorAll(".skill-card, .project-card")];
+          head?.classList.add("visible");
+          cards.forEach((card, index) => window.setTimeout(() => card.classList.add("visible"), 90 + index * 85));
+          homeShowcaseObserver.unobserve(entry.target);
+        });
+      }, { threshold: .1, rootMargin: "0px 0px -8% 0px" });
+      homeShowcaseSections.forEach(section => homeShowcaseObserver.observe(section));
+    } else {
+      homeShowcaseSections.forEach(section => section.querySelectorAll(".home-showcase-reveal").forEach(item => item.classList.add("visible")));
+    }
+
+    // 나머지 요소의 절제된 스크롤 등장 효과
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) { entry.target.classList.add("visible"); revealObserver.unobserve(entry.target); }
+        });
+      }, { threshold: .12 });
+      document.querySelectorAll(".reveal:not(.home-showcase-reveal)").forEach(element => revealObserver.observe(element));
+    } else {
+      document.querySelectorAll(".reveal").forEach(element => element.classList.add("visible"));
+    }
+
+    // 이력서가 없는 웹 배포 환경에서는 오류 대신 안내
+    document.querySelectorAll(".resume-link").forEach(link => {
+      link.addEventListener("click", async event => {
+        if (location.protocol === "file:") return;
+        try {
+          const response = await fetch(link.getAttribute("href"), { method: "HEAD" });
+          if (!response.ok) {
+            event.preventDefault();
+            window.alert("이력서 파일이 아직 등록되지 않았습니다.");
+          }
+        } catch (_) {
+          event.preventDefault();
+          window.alert("이력서 파일을 확인할 수 없습니다.");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
